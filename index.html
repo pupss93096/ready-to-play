@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>C&L 星空新手村 | Starry Village</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:ital,wght@0,700;0,900;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --brand-bg: #0B132B;
+            --brand-card: rgba(28, 37, 65, 0.85);
+            --brand-gold: #F3C969;
+            --brand-green: #7AFFA6;
+            --brand-red: #FF6B6B;
+            --brand-blue: #4DCCFF;
+            --y2k-pink: #FF4DB8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #0B132B 0%, #1C2541 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex; justify-content: center; align-items: flex-start;
+        }
+
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0));
+            background-repeat: repeat; background-size: 200px 200px;
+            animation: twinkle 4s infinite alternate;
+        }
+        @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 0.8; } }
+
+        .app-container {
+            width: 100%; max-width: 500px; padding: 25px 20px;
+            position: relative; z-index: 1;
+            min-height: 100vh; display: flex; flex-direction: column;
+        }
+
+        .view { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .view.active { display: block; opacity: 1; }
+
+        /* --- 登入畫面 (創建角色) --- */
+        .login-box {
+            background: var(--brand-card); backdrop-filter: blur(10px);
+            border: 1px solid rgba(243, 201, 105, 0.3);
+            border-radius: 24px; padding: 30px 22px;
+            text-align: center; margin: 15px 0 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .title { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 900; color: var(--brand-gold); margin-bottom: 5px; font-style: italic; letter-spacing: 1px; }
+        .subtitle { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 20px; }
+
+        /* 已報到村民一鍵快速登入區 */
+        .quick-login-box {
+            background: rgba(122, 255, 166, 0.08);
+            border: 1px solid rgba(122, 255, 166, 0.35);
+            border-radius: 16px;
+            padding: 14px 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .quick-login-title {
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--brand-green);
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .quick-login-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        .q-chip {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(243, 201, 105, 0.4);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .q-chip:hover, .q-chip:active {
+            background: var(--brand-gold);
+            color: #0B132B;
+        }
+
+        .input-box, .select-box { 
+            width: 100%; padding: 13px 15px; border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); 
+            color: white; font-size: 15px; font-weight: 700; text-align: center; 
+            outline: none; margin-bottom: 15px; transition: 0.3s; 
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .input-box:focus, .select-box:focus { border-color: var(--brand-gold); box-shadow: 0 0 10px rgba(243,201,105,0.3); }
+        .select-box option { background: #1C2541; color: white; }
+
+        .section-label { font-size: 12px; color: var(--brand-gold); font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; text-align: left; }
+        .avatar-grid { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .avatar-item { font-size: 28px; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.05); border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; user-select: none; }
+        .avatar-item.selected { border-color: var(--brand-gold); background: rgba(243, 201, 105, 0.2); transform: scale(1.12); box-shadow: 0 0 15px rgba(243, 201, 105, 0.5); }
+
+        /* 能力值拉桿區 */
+        .sliders-box { background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.08); }
+        .slider-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+        .slider-row:last-child { margin-bottom: 0; }
+        .slider-label { width: 65px; text-align: left; color: rgba(255,255,255,0.85); }
+        .slider-input { flex-grow: 1; margin: 0 10px; accent-color: var(--brand-gold); cursor: pointer; }
+        .slider-val { width: 32px; text-align: right; font-family: 'Montserrat'; color: var(--brand-gold); }
+
+        .btn-primary { width: 100%; padding: 16px; background: var(--brand-gold); color: #0B132B; font-family: 'Noto Sans TC', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: 2px; border: none; border-radius: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 15px rgba(243,201,105,0.3); }
+        .btn-primary:active:not(:disabled) { transform: scale(0.96); box-shadow: none; }
+        .btn-primary:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.35); cursor: not-allowed; box-shadow: none; }
+
+        /* --- 村莊大地圖 (Village Map) --- */
+        .rpg-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; background: rgba(0,0,0,0.4); padding: 15px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .rpg-avatar { font-size: 36px; background: rgba(255,255,255,0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid var(--brand-gold); box-shadow: 0 0 10px rgba(243,201,105,0.3); flex-shrink: 0; }
+        .rpg-info { flex-grow: 1; min-width: 0; }
+        .rpg-info h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rpg-info .level { font-size: 12px; color: var(--brand-green); font-weight: 700; letter-spacing: 1px; background: rgba(122,255,166,0.1); padding: 2px 8px; border-radius: 10px; display: inline-block; }
+
+        .edit-profile-btn {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.8); padding: 7px 12px; border-radius: 12px;
+            font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+            transition: all 0.2s; font-family: 'Noto Sans TC', sans-serif;
+        }
+        .edit-profile-btn:hover { background: rgba(243,201,105,0.2); border-color: var(--brand-gold); color: var(--brand-gold); }
+        .edit-profile-btn:active { transform: scale(0.95); }
+
+        .map-title { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; color: var(--brand-gold); letter-spacing: 3px; margin-bottom: 15px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .map-title::before, .map-title::after { content: ''; height: 1px; width: 40px; background: rgba(243,201,105,0.5); }
+
+        .location-list { display: flex; flex-direction: column; gap: 15px; padding-bottom: 40px; }
+        .location-card { display: flex; align-items: center; gap: 15px; background: var(--brand-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.2s; backdrop-filter: blur(5px); position: relative; overflow: hidden; }
+        .location-card::before { content: '前往 ➔'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.3); opacity: 0; transition: 0.3s; }
+        .location-card:hover { border-color: rgba(243,201,105,0.4); transform: translateX(5px); }
+        .location-card:hover::before { opacity: 1; right: 15px; color: var(--brand-gold); }
+        .location-card:active { transform: scale(0.98); }
+        .location-card.y2k-card { border-color: rgba(255, 77, 184, 0.45); background: linear-gradient(135deg, rgba(255,77,184,0.15) 0%, rgba(28,37,65,0.9) 100%); }
+        .loc-icon { font-size: 32px; width: 50px; text-align: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+        .loc-info h3 { font-size: 16px; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px; color: white; }
+        .loc-info p { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500; }
+
+        /* --- 彈出視窗 (Center Modal) --- */
+        .modal-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .modal-wrap.open { opacity: 1; visibility: visible; }
+        .modal-content { background: #1C2541; width: 100%; max-width: 480px; max-height: 88vh; border-radius: 24px; padding: 26px 22px; transform: scale(0.95); opacity: 0; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; border: 1px solid rgba(243,201,105,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; }
+        .modal-wrap.open .modal-content { transform: scale(1); opacity: 1; }
+        .close-btn { position: absolute; top: 18px; right: 18px; font-size: 22px; color: rgba(255,255,255,0.5); cursor: pointer; transition: 0.2s; background: rgba(0,0,0,0.3); width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 2; }
+        .close-btn:hover { color: white; background: rgba(255,255,255,0.1); }
+        .modal-title { font-family: 'Montserrat', sans-serif; font-size: 21px; font-weight: 800; color: var(--brand-gold); margin-bottom: 16px; text-align: center; flex-shrink: 0; }
+        .modal-body { overflow-y: auto; padding-right: 5px; flex-grow: 1; } 
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 10px; }
+        .modal-body::-webkit-scrollbar-thumb { background: rgba(243, 201, 105, 0.3); border-radius: 10px; }
+
+        /* 全螢幕圖片放大檢視 (Lightbox) */
+        .lightbox-wrap {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 10000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 16px; opacity: 0; visibility: hidden; transition: all 0.25s ease;
+        }
+        .lightbox-wrap.open { opacity: 1; visibility: visible; }
+        .lightbox-wrap img {
+            max-width: 100%; max-height: 86vh; object-fit: contain;
+            border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+        .lightbox-hint {
+            margin-top: 12px; font-size: 13px; color: rgba(255,255,255,0.65);
+        }
+
+        /* 行程與佈告欄 */
+        .day-header { background: rgba(243, 201, 105, 0.12); color: var(--brand-gold); padding: 8px 15px; border-radius: 8px; font-weight: 700; font-size: 14px; margin: 15px 0 12px 0; display: inline-block; }
+        .day-header:first-child { margin-top: 0; }
+        .timeline-item { display: flex; gap: 15px; margin-bottom: 20px; }
+        .time { font-family: 'Montserrat'; font-weight: 700; color: var(--brand-blue); font-size: 14px; width: 95px; flex-shrink: 0; text-align: right; }
+        .event-info { border-left: 2px solid rgba(255,255,255,0.2); padding-left: 15px; padding-bottom: 5px; }
+        .event-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .event-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+        .notice-list { list-style: none; }
+        .notice-list li { background: rgba(0,0,0,0.22); padding: 14px 15px; border-radius: 12px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.65; border-left: 3px solid var(--brand-gold); }
+        .notice-list li.rule-item { border-left-color: var(--brand-red); }
+        .notice-list li .rule-title { color: var(--brand-gold); font-weight: 900; display: block; margin-bottom: 4px; font-size: 14px; }
+        .notice-list li.rule-item .rule-title { color: #FF8E8E; }
+        .rule-warn { color: var(--brand-gold); font-weight: 700; }
+
+        /* Y2K 派對與最佳裝扮獎樣式 */
+        .award-banner {
+            background: linear-gradient(135deg, rgba(255,77,184,0.25) 0%, rgba(243,201,105,0.2) 100%);
+            border: 1px solid rgba(255,77,184,0.5);
+            border-radius: 16px; padding: 15px 14px; text-align: center; margin-bottom: 14px;
+        }
+        .award-banner h3 { color: var(--brand-gold); font-size: 17px; font-weight: 900; margin-bottom: 5px; }
+        .award-banner p { font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.6; }
+
+        /* Y2K 穿搭靈感圖庫 */
+        .gallery-box {
+            background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px; padding: 12px; margin-bottom: 16px;
+        }
+        .gallery-stage {
+            position: relative; width: 100%; height: 420px; border-radius: 12px;
+            overflow: hidden; background: rgba(0,0,0,0.55);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .gallery-stage img {
+            width: 100%; height: 100%; object-fit: contain;
+            display: block; cursor: zoom-in;
+        }
+        .zoom-badge {
+            position: absolute; bottom: 10px; right: 10px;
+            background: rgba(11, 19, 43, 0.78); color: var(--brand-gold);
+            border: 1px solid rgba(243,201,105,0.4);
+            padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+            pointer-events: none;
+        }
+        .gallery-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(11, 19, 43, 0.8); color: white; border: 1px solid rgba(255,255,255,0.28);
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+            transition: 0.2s;
+        }
+        .gallery-nav-btn:hover { background: var(--brand-gold); color: #0B132B; }
+        .gallery-prev { left: 8px; }
+        .gallery-next { right: 8px; }
+        .gallery-caption { margin-top: 10px; text-align: center; }
+        .gallery-caption .cap-title { font-size: 14px; font-weight: 900; color: #FF85CE; margin-bottom: 3px; }
+        .gallery-caption .cap-sub { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+        .gallery-thumbs { display: flex; justify-content: center; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+        .g-thumb {
+            width: 44px; height: 44px; border-radius: 8px; overflow: hidden;
+            border: 2px solid transparent; cursor: pointer; opacity: 0.55; transition: 0.2s;
+            background: rgba(0,0,0,0.4);
+        }
+        .g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .g-thumb.active { border-color: var(--brand-gold); opacity: 1; transform: scale(1.06); }
+
+        .y2k-box { background: rgba(0,0,0,0.25); border-radius: 14px; padding: 15px; margin-bottom: 12px; border-left: 3px solid var(--y2k-pink); }
+        .y2k-box h4 { color: #FF85CE; font-size: 14px; font-weight: 900; margin-bottom: 8px; }
+        .y2k-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+        .y2k-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 5px 11px; border-radius: 16px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.92); }
+
+        /* 投票表單容器 */
+        .vote-iframe { width: 100%; height: 58vh; border: none; border-radius: 14px; background: white; }
+        .vote-fallback-btn {
+            display: block; width: 100%; text-align: center; margin-top: 12px; padding: 12px;
+            background: rgba(243, 201, 105, 0.15); border: 1px solid rgba(243, 201, 105, 0.4);
+            color: var(--brand-gold); border-radius: 12px; font-size: 13px; font-weight: 700;
+            text-decoration: none; transition: 0.2s;
+        }
+        .vote-fallback-btn:hover { background: var(--brand-gold); color: #0B132B; }
+
+        /* 好鄰居許願池 & 四區分圈地圖揭曉 */
+        .wish-intro { font-size: 13px; color: rgba(255,255,255,0.8); text-align: center; line-height: 1.6; margin-bottom: 15px; }
+        .wish-counter-wrap { text-align: center; margin-bottom: 15px; }
+        .wish-counter { display: inline-block; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.12); padding: 8px 18px; border-radius: 50px; font-size: 15px; font-weight: 900; }
+        .wish-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+        .wish-chip {
+            padding: 9px 14px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9);
+            font-size: 13px; font-weight: 700; cursor: pointer; user-select: none;
+            transition: all 0.18s ease;
+        }
+        .wish-chip.selected {
+            background: var(--brand-gold); color: #0B132B; border-color: var(--brand-gold);
+            box-shadow: 0 0 12px rgba(243,201,105,0.45); transform: scale(1.05);
+        }
+        .wish-grid.full .wish-chip:not(.selected) { opacity: 0.3; cursor: not-allowed; }
+        .wish-done-box { text-align: center; padding: 15px 5px; }
+        .wish-done-box .done-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 15px 0 18px 0; }
+        .wish-done-box .done-tag { background: rgba(243,201,105,0.15); border: 1px solid rgba(243,201,105,0.4); color: var(--brand-gold); padding: 5px 11px; border-radius: 16px; font-size: 12px; font-weight: 700; }
+        .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans TC', sans-serif; transition: 0.2s; }
+        .btn-secondary:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
+
+        /* 四區營區地圖互動標記 */
+        .camp-map-wrap {
+            position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+            border: 2px solid rgba(243,201,105,0.4); box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+            margin-bottom: 14px; background: #1a261b;
+        }
+        .camp-map-wrap img { width: 100%; height: auto; display: block; }
+        .zone-pin {
+            position: absolute; transform: translate(-50%, -50%);
+            background: rgba(11, 19, 43, 0.88); color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 900;
+            cursor: pointer; white-space: nowrap; transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+        .zone-pin.active {
+            background: var(--brand-gold); color: #0B132B; border-color: white;
+            transform: translate(-50%, -50%) scale(1.12); z-index: 2;
+        }
+        .zone-pin.my-zone {
+            border-color: var(--brand-green);
+            box-shadow: 0 0 14px rgba(122,255,166,0.75);
+        }
+        .zone-tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .zone-tab {
+            padding: 7px 12px; border-radius: 12px; font-size: 12px; font-weight: 800;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18);
+            color: rgba(255,255,255,0.85); cursor: pointer; transition: 0.2s;
+        }
+        .zone-tab.active { background: var(--brand-gold); color: #0B132B; border-color: var(--brand-gold); }
+        .zone-roster-card {
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(243,201,105,0.25);
+            border-radius: 16px; padding: 16px; text-align: center;
+        }
+        .zone-members-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+        .zone-member-pill {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700;
+        }
+        .zone-member-pill.is-me {
+            background: rgba(122,255,166,0.18); border-color: var(--brand-green); color: var(--brand-green);
+        }
+
+        .locked-state { text-align: center; padding: 40px 20px; }
+        .locked-state i { font-size: 60px; color: rgba(255,255,255,0.1); margin-bottom: 20px; }
+        .locked-state h3 { color: var(--brand-gold); margin-bottom: 10px; font-size: 20px; }
+        .locked-state p { font-size: 14px; color: #888; line-height: 1.6; }
+
+        /* 留言板與圖鑑樣式 */
+        .chat-container { display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
+        .msg-bubble { background: rgba(255,255,255,0.1); padding: 12px 15px; border-radius: 15px 15px 15px 0; font-size: 14px; width: fit-content; max-width: 85%; word-break: break-word; }
+        .msg-bubble.me { background: rgba(243, 201, 105, 0.2); border: 1px solid rgba(243, 201, 105, 0.4); border-radius: 15px 15px 0 15px; align-self: flex-end; color: var(--brand-gold); }
+        .msg-name { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 4px; font-weight: 700; }
+        .msg-input-area { display: flex; gap: 10px; margin-top: 10px; flex-shrink: 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .msg-input { flex-grow: 1; padding: 12px 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white; outline: none; transition: 0.3s;}
+        .msg-input:focus { border-color: var(--brand-gold); }
+        .msg-send { background: var(--brand-gold); border: none; width: 45px; height: 45px; border-radius: 50%; color: #1C2541; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 16px; flex-shrink: 0; }
+        
+        .villager-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+        .v-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(243,201,105,0.3); padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .v-chip:hover { background: var(--brand-gold); color: #0B132B; font-weight: 700; }
+
+        .stat-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 13px; font-weight: 700;}
+        .stat-label { width: 60px; text-align: left; color: rgba(255,255,255,0.8); }
+        .stat-bar-bg { flex-grow: 1; height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden; margin: 0 12px; }
+        .stat-bar-fill { height: 100%; border-radius: 5px; transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); width: 0%; }
+        .stat-val { width: 35px; text-align: right; font-family: 'Montserrat'; font-weight: 900; }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+
+    <div class="app-container">
+        
+        <!-- VIEW 1: 創建角色 & 報到 -->
+        <div id="view-login" class="view">
+            <div class="login-box">
+                <i class="fa-solid fa-gamepad" style="font-size: 36px; color: var(--brand-gold); margin-bottom: 10px;"></i>
+                <h1 class="title">New Game</h1>
+                <p class="subtitle">建立你的星空角色卡，完成露營報到！</p>
+
+                <!-- 雲端已報到村民一鍵快速登入 -->
+                <div id="quick-login-wrap" class="quick-login-box" style="display:none;">
+                    <div class="quick-login-title">⚡ 已報到村民一鍵快速登入（換新檔案免重填）</div>
+                    <div id="quick-login-chips" class="quick-login-chips"></div>
+                </div>
+                
+                <div class="section-label">1. 村民名字與稱號</div>
+                <input type="text" id="login-name" class="input-box" placeholder="請輸入您的名字 (例：Hannah)" autocomplete="off">
+                <input type="text" id="login-title" class="input-box" placeholder="自訂稱號 (例：永遠睡不飽的、氣氛製造機)" autocomplete="off">
+                
+                <div class="section-label">2. 挑選形象與職業</div>
+                <div class="avatar-grid" id="avatar-grid">
+                    <div class="avatar-item selected" data-icon="🐱">🐱</div>
+                    <div class="avatar-item" data-icon="🐶">🐶</div>
+                    <div class="avatar-item" data-icon="🦉">🦉</div>
+                    <div class="avatar-item" data-icon="🐻">🐻</div>
+                    <div class="avatar-item" data-icon="🐿️">🐿️</div>
+                </div>
+                <select id="login-job" class="select-box">
+                    <option value="⚔️ 狂戰士">⚔️ 狂戰士 (運動會主力)</option>
+                    <option value="🧙‍♂️ 大魔法師">🧙‍♂️ 大魔法師 (智謀擔當)</option>
+                    <option value="🍳 營地大廚">🍳 營地大廚 (吃貨擔當)</option>
+                    <option value="💤 職業睡客">💤 職業睡客 (準備躺平)</option>
+                    <option value="🎸 吟遊詩人">🎸 吟遊詩人 (氣氛擔當)</option>
+                    <option value="🏹 精靈弓手">🏹 精靈弓手 (敏捷擔當)</option>
+                    <option value="🛡️ 守護騎士">🛡️ 守護騎士 (可靠夥伴)</option>
+                </select>
+
+                <div class="section-label">3. 誠實設定你的露營能力值</div>
+                <div class="sliders-box">
+                    <div class="slider-row">
+                        <span class="slider-label">❤️ 體力</span>
+                        <input type="range" id="stat-hp" class="slider-input" min="1" max="100" value="80" oninput="document.getElementById('val-hp').innerText=this.value">
+                        <span class="slider-val" id="val-hp">80</span>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">✨ 魔力</span>
+                        <input type="range" id="stat-mp" class="slider-input" min="1" max="100" value="70" oninput="document.getElementById('val-mp').innerText=this.value">
+                        <span class="slider-val" id="val-mp">70</span>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">🍳 廚藝</span>
+                        <input type="range" id="stat-cook" class="slider-input" min="1" max="100" value="50" oninput="document.getElementById('val-cook').innerText=this.value">
+                        <span class="slider-val" id="val-cook">50</span>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">💤 睡意</span>
+                        <input type="range" id="stat-sleep" class="slider-input" min="1" max="100" value="60" oninput="document.getElementById('val-sleep').innerText=this.value">
+                        <span class="slider-val" id="val-sleep">60</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="login-btn" onclick="enterVillage()">完成報到，進入新手村</button>
+            </div>
+        </div>
+
+        <!-- VIEW 2: 新手村地圖 -->
+        <div id="view-lobby" class="view">
+            <div class="rpg-header">
+                <div class="rpg-avatar" id="lobby-avatar">🐱</div>
+                <div class="rpg-info">
+                    <h2><span id="lobby-name">村民</span></h2>
+                    <span class="level" id="lobby-job">⚔️ 狂戰士</span>
+                </div>
+                <button class="edit-profile-btn" onclick="editProfile()">
+                    <i class="fa-solid fa-pen"></i> 編輯
+                </button>
+            </div>
+
+            <div class="map-title">VILLAGE MAP</div>
+
+            <div class="location-list">
+                <div class="location-card y2k-card" onclick="openModal('dresscode')">
+                    <div class="loc-icon">🪩</div>
+                    <div class="loc-info">
+                        <h3 style="color: #FF85CE;">星空晚宴：Y2K 派對指南</h3>
+                        <p>穿搭靈感圖庫 & 🏆 最佳裝扮獎預告</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('schedule')">
+                    <div class="loc-icon">🏕️</div>
+                    <div class="loc-info">
+                        <h3 style="color: #FF9F1C;">冒險公會 (行程表)</h3>
+                        <p>查看 Day 1 & Day 2 冒險指南</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('notice')">
+                    <div class="loc-icon">📢</div>
+                    <div class="loc-info">
+                        <h3 style="color: #F3C969;">村莊佈告欄</h3>
+                        <p>行前裝備與自然圈營區規範</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('neighbors')">
+                    <div class="loc-icon">⛺</div>
+                    <div class="loc-info">
+                        <h3 id="camp-card-title" style="color: #F15BB5;">好鄰居許願池 (分圈遊戲)</h3>
+                        <p id="camp-card-desc">匿名挑選 10 位最想一起當好鄰居的夥伴</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('vote')">
+                    <div class="loc-icon">🗳️</div>
+                    <div class="loc-info">
+                        <h3 style="color: #7AFFA6;">村莊投票所</h3>
+                        <p>點此填寫投票表單，投下神聖一票！</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('chat')">
+                    <div class="loc-icon">💬</div>
+                    <div class="loc-info">
+                        <h3 style="color: #00F5D4;">村民集會所</h3>
+                        <p>進入星空留言板交流情報</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('intel')">
+                    <div class="loc-icon">🔮</div>
+                    <div class="loc-info">
+                        <h3 style="color: #FF6B6B;">星空占卜屋 (村民圖鑑)</h3>
+                        <p>查看已報到村民的真實能力值</p>
+                    </div>
+                </div>
+
+                <div class="location-card" onclick="openModal('teams')">
+                    <div class="loc-icon">⚔️</div>
+                    <div class="loc-info">
+                        <h3 style="color: #9B5DE5;">星空競技場</h3>
+                        <p>運動會戰隊分組 (編組中)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 置中彈出視窗 -->
+    <div id="modal-wrapper" class="modal-wrap">
+        <div class="modal-content">
+            <i class="fa-solid fa-xmark close-btn" onclick="closeModal()"></i>
+            <h2 id="modal-title" class="modal-title">地點名稱</h2>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 全螢幕放大檢視圖片 -->
+    <div id="lightbox-wrap" class="lightbox-wrap" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="放大預覽">
+        <div class="lightbox-hint">點擊畫面任意處關閉</div>
+    </div>
+
+<script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxMVrZ3aRjahJIBJPjmhk2YJVyd5HtSNZY_N8EKJlFG5zeuOMa8JmJInn5i3Wlrryuv/exec";
+    const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycbwMBmFaeUXsiZZBOH-LeZfacjOzZ7AdwjBbKYLdfi_2FaW0ixy_7xA8HHujYVQeeLNv/exec";
+    const VOTE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfjzqL33HYbyT6Z_QMKpOwmEVRkhJ2vp5BCJYuO-gSFinfVnA/viewform";
+    const CAMP_MAP_IMG = "https://i.postimg.cc/44hGD7GN/jie-tu-2026-12-01-shang-wu9-16-31.png";
+
+    const STORAGE_KEY = "starry_village_profile_v1";
+    const WISH_STORAGE_KEY = "starry_village_wish_v1";
+
+    // ========================================================
+    // ★ 分圈開獎控制區：結算完成後把名單填入下方，並將開關改為 true
+    // ========================================================
+    const REVEAL_CIRCLES = false;
+
+    const CAMP_ZONES = [
+        {
+            id: "A",
+            name: "A 圈（烘焙旁上左區）",
+            pos: { top: "38%", left: "45%" },
+            members: [] // 結算後填入該區名單，例如：["Jiaen", "Helen", "Ken"]
+        },
+        {
+            id: "B",
+            name: "B 圈（溪畔上右區）",
+            pos: { top: "39%", left: "78%" },
+            members: []
+        },
+        {
+            id: "C",
+            name: "C 圈（溪南下左區）",
+            pos: { top: "77%", left: "46%" },
+            members: []
+        },
+        {
+            id: "D",
+            name: "D 圈（溪南下右區）",
+            pos: { top: "81%", left: "78%" },
+            members: []
+        }
+    ];
+
+    const STORE_MEMBERS = [
+        "Jiaen", "Helen", "Ken", "佳佑", "Ray", "Cary", "Kelly", "Erica", "Jacky", "莎白", 
+        "Chris", "Lars", "Terry", "Chloe", "Mike", "Cindy", "Nick", "Judy", "Cora", "血倫", 
+        "錢錢", "小池", "R1", "Tom", "Jack", "Taylor", "Ash", "小Lynn", "Luke", "Roy", 
+        "Wendy", "Sandy", "Toby", "宇恆", "小班", "Jason", "Joy", "JT.", "Lili", "興元", 
+        "Jing", "小蔣", "Willy", "Billy", "Archer", "Hannah", "Liz", "Choco"
+    ];
+
+    const Y2K_GALLERY = [
+        {
+            src: "https://i.postimg.cc/GpvD6LcT/IMG-5741.jpg",
+            title: "Y2K 千禧穿搭靈感 #1",
+            desc: "復古層次、街頭單寧與千禧配件混搭"
+        },
+        {
+            src: "https://i.postimg.cc/5t8zD4xH/IMG-5742.jpg",
+            title: "Y2K 千禧穿搭靈感 #2",
+            desc: "短袖內搭長袖、寬版褲型與墨鏡造型"
+        },
+        {
+            src: "https://i.postimg.cc/VNXt2fYC/IMG-5744.jpg",
+            title: "Y2K 千禧穿搭靈感 #3",
+            desc: "Oversize 球衣、頭帶與經典街頭寬褲"
+        },
+        {
+            src: "https://i.postimg.cc/bv1n4yzb/IMG-5746.jpg",
+            title: "Y2K 千禧穿搭靈感 #4",
+            desc: "低腰褲／短裙、短版上衣與亮眼色系搭配"
+        },
+        {
+            src: "https://i.postimg.cc/Bv2FRSq1/IMG-5748.jpg",
+            title: "Y2K 千禧穿搭靈感 #5",
+            desc: "泡泡襪、多層次疊穿與復古包款點綴"
+        },
+        {
+            src: "https://i.postimg.cc/6pkRH2NC/IMG-5764.jpg",
+            title: "Y2K 千禧穿搭靈感 #6",
+            desc: "千禧派對焦點單品與個性復古造型"
+        }
+    ];
+
+    let currentUser = "冒險者";
+    let currentAvatar = "🐱";
+    let cachedProfiles = [];
+    let selectedMates = [];
+    let currentGalleryIdx = 0;
+    let activeZoneIdx = 0;
+
+    function saveLocalProfile(profile) {
+        const jsonStr = JSON.stringify(profile);
+        try { localStorage.setItem(STORAGE_KEY, jsonStr); } catch (e) {}
+        try { window.name = "STARRY_PROFILE:" + jsonStr; } catch (e) {}
+    }
+
+    function loadLocalProfile() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        try {
+            if (window.name && window.name.startsWith("STARRY_PROFILE:")) {
+                return JSON.parse(window.name.replace("STARRY_PROFILE:", ""));
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (REVEAL_CIRCLES) {
+            const titleEl = document.getElementById('camp-card-title');
+            const descEl = document.getElementById('camp-card-desc');
+            if (titleEl) titleEl.innerText = "⛺ 好鄰居營地 (分圈揭曉！)";
+            if (descEl) descEl.innerText = "🎉 分圈結果已公布！點擊查看你的專屬營區與鄰居";
+        }
+
+        const avatars = document.querySelectorAll('.avatar-item');
+        avatars.forEach(item => {
+            item.addEventListener('click', function() {
+                avatars.forEach(a => a.classList.remove('selected'));
+                this.classList.add('selected');
+                currentAvatar = this.getAttribute('data-icon');
+            });
+        });
+
+        loadQuickLoginProfiles();
+
+        const profile = loadLocalProfile();
+        if (profile && profile.name) {
+            currentUser = profile.name;
+            currentAvatar = profile.avatar || "🐱";
+            document.getElementById('lobby-name').innerText = profile.name;
+            document.getElementById('lobby-avatar').innerText = currentAvatar;
+            document.getElementById('lobby-job').innerText = profile.job || "⚔️ 狂戰士";
+            document.getElementById('view-lobby').classList.add('active');
+            return;
+        }
+        document.getElementById('view-login').classList.add('active');
+    });
+
+    function loadQuickLoginProfiles() {
+        fetch(`${API_URL}?action=getProfiles`)
+            .then(res => res.json())
+            .then(data => {
+                cachedProfiles = data;
+                const wrap = document.getElementById('quick-login-wrap');
+                const chips = document.getElementById('quick-login-chips');
+                if (!wrap || !chips || !Array.isArray(data) || data.length === 0) return;
+
+                chips.innerHTML = '';
+                data.forEach((v, idx) => {
+                    const chip = document.createElement('div');
+                    chip.className = 'q-chip';
+                    chip.innerText = `${v.avatar || '🐱'} ${v.name}`;
+                    chip.onclick = () => quickLogin(idx);
+                    chips.appendChild(chip);
+                });
+                wrap.style.display = 'block';
+            })
+            .catch(() => {});
+    }
+
+    function quickLogin(index) {
+        const v = cachedProfiles[index];
+        if (!v) return;
+        const profile = {
+            name: v.name,
+            title: v.title || "神秘的星空旅人",
+            avatar: v.avatar || "🐱",
+            job: v.job || "⚔️ 狂戰士",
+            hp: v.hp || 80,
+            mp: v.mp || 70,
+            cook: v.cook || 50,
+            sleep: v.sleep || 60
+        };
+        saveLocalProfile(profile);
+
+        currentUser = profile.name;
+        currentAvatar = profile.avatar;
+        document.getElementById('lobby-name').innerText = profile.name;
+        document.getElementById('lobby-avatar').innerText = profile.avatar;
+        document.getElementById('lobby-job').innerText = profile.job;
+
+        document.getElementById('view-login').classList.remove('active');
+        setTimeout(() => { document.getElementById('view-lobby').classList.add('active'); }, 150);
+    }
+
+    function enterVillage() {
+        const nameInput = document.getElementById('login-name').value.trim();
+        if (!nameInput) {
+            alert("請先輸入您的名字才能報到喔！");
+            document.getElementById('login-name').focus();
+            return;
+        }
+
+        const profile = {
+            name: nameInput,
+            title: document.getElementById('login-title').value.trim() || "神秘的星空旅人",
+            avatar: currentAvatar,
+            job: document.getElementById('login-job').value,
+            hp: document.getElementById('stat-hp').value,
+            mp: document.getElementById('stat-mp').value,
+            cook: document.getElementById('stat-cook').value,
+            sleep: document.getElementById('stat-sleep').value
+        };
+
+        saveLocalProfile(profile);
+
+        currentUser = profile.name;
+        document.getElementById('lobby-name').innerText = profile.name;
+        document.getElementById('lobby-avatar').innerText = profile.avatar;
+        document.getElementById('lobby-job').innerText = profile.job;
+
+        const saveUrl = `${API_URL}?action=saveProfile&name=${encodeURIComponent(profile.name)}&avatar=${encodeURIComponent(profile.avatar)}&title=${encodeURIComponent(profile.title)}&job=${encodeURIComponent(profile.job)}&hp=${profile.hp}&mp=${profile.mp}&cook=${profile.cook}&sleep=${profile.sleep}`;
+        fetch(saveUrl).catch(e => console.log("報到資料傳送失敗", e));
+
+        document.getElementById('view-login').classList.remove('active');
+        setTimeout(() => { document.getElementById('view-lobby').classList.add('active'); }, 150);
+    }
+
+    function editProfile() {
+        const p = loadLocalProfile();
+        if (p) {
+            document.getElementById('login-name').value = p.name || "";
+            document.getElementById('login-title').value = p.title || "";
+            document.getElementById('login-job').value = p.job || "⚔️ 狂戰士";
+            
+            document.getElementById('stat-hp').value = p.hp || 80;
+            document.getElementById('val-hp').innerText = p.hp || 80;
+            document.getElementById('stat-mp').value = p.mp || 70;
+            document.getElementById('val-mp').innerText = p.mp || 70;
+            document.getElementById('stat-cook').value = p.cook || 50;
+            document.getElementById('val-cook').innerText = p.cook || 50;
+            document.getElementById('stat-sleep').value = p.sleep || 60;
+            document.getElementById('val-sleep').innerText = p.sleep || 60;
+
+            currentAvatar = p.avatar || "🐱";
+            document.querySelectorAll('.avatar-item').forEach(a => {
+                a.classList.toggle('selected', a.getAttribute('data-icon') === currentAvatar);
+            });
+            document.getElementById('login-btn').innerText = "更新資料，返回新手村";
+        }
+        document.getElementById('view-lobby').classList.remove('active');
+        setTimeout(() => { document.getElementById('view-login').classList.add('active'); }, 150);
+    }
+
+    function openModal(type) {
+        const titleEl = document.getElementById('modal-title');
+        const bodyEl = document.getElementById('modal-body');
+        
+        if (type === 'dresscode') {
+            titleEl.innerText = "🪩 Y2K 星空派對";
+            currentGalleryIdx = 0;
+            const thumbsHtml = Y2K_GALLERY.map((item, idx) => `
+                <div class="g-thumb ${idx === 0 ? 'active' : ''}" onclick="selectGallery(${idx})">
+                    <img src="${item.src}" alt="${item.title}">
+                </div>
+            `).join('');
+
+            bodyEl.innerHTML = `
+                <div class="award-banner">
+                    <h3>🏆 晚宴限定：最佳裝扮獎</h3>
+                    <p>
+                        12/28 星空晚宴主題為 <b style="color:#FF85CE;">Y2K 千禧復古風</b>！<br>
+                        現場將選出最炸、最復古的穿搭王頒發專屬大獎，<br>
+                        請各位村民拿出壓箱寶積極參與，一起回到 2000 年！
+                    </p>
+                </div>
+
+                <div class="gallery-box">
+                    <div class="gallery-stage">
+                        <img id="gallery-main-img" src="${Y2K_GALLERY[0].src}" alt="${Y2K_GALLERY[0].title}" onclick="openLightboxUrl(Y2K_GALLERY[currentGalleryIdx].src)">
+                        <span class="zoom-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> 點圖放大</span>
+                        <button class="gallery-nav-btn gallery-prev" onclick="stepGallery(-1)" aria-label="上一張">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="gallery-nav-btn gallery-next" onclick="stepGallery(1)" aria-label="下一張">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="gallery-caption">
+                        <div class="cap-title" id="gallery-cap-title">${Y2K_GALLERY[0].title} (1/${Y2K_GALLERY.length})</div>
+                        <div class="cap-sub" id="gallery-cap-sub">${Y2K_GALLERY[0].desc}</div>
+                    </div>
+                    <div class="gallery-thumbs" id="gallery-thumbs">${thumbsHtml}</div>
+                </div>
+
+                <div class="y2k-box">
+                    <h4>🕺 男神／街頭千禧風靈感</h4>
+                    <div class="y2k-tags">
+                        <span class="y2k-tag">寬鬆垮牛仔褲</span>
+                        <span class="y2k-tag">Oversize 球衣</span>
+                        <span class="y2k-tag">短袖內搭長袖</span>
+                        <span class="y2k-tag">運動頭帶 / 毛帽</span>
+                        <span class="y2k-tag">窄框墨鏡</span>
+                        <span class="y2k-tag">粗銀鏈 / 十字架項鍊</span>
+                        <span class="y2k-tag">工裝寬褲</span>
+                    </div>
+                </div>
+
+                <div class="y2k-box" style="border-left-color: var(--brand-blue);">
+                    <h4 style="color: var(--brand-blue);">💃 女神／甜酷千禧風靈感</h4>
+                    <div class="y2k-tags">
+                        <span class="y2k-tag">低腰喇叭褲</span>
+                        <span class="y2k-tag">牛仔迷你裙</span>
+                        <span class="y2k-tag">短版背心 / 削肩</span>
+                        <span class="y2k-tag">桃粉絨布套裝</span>
+                        <span class="y2k-tag">泡泡襪 / 毛毛靴</span>
+                        <span class="y2k-tag">復古腋下包</span>
+                        <span class="y2k-tag">多層次疊穿</span>
+                    </div>
+                </div>
+
+                <p style="font-size:12px; color:rgba(255,255,255,0.65); text-align:center; margin-top:12px; line-height:1.6;">
+                    💡 溫馨提醒：山區夜晚氣溫較低，<br>建議採「洋蔥式 Y2K 疊穿」或外搭復古寬版外套保暖喔！
+                </p>
+            `;
+        }
+        else if (type === 'schedule') {
+            titleEl.innerText = "🏕️ 冒險公會";
+            bodyEl.innerHTML = `
+                <div class="day-header">DAY 1 - 12/28 營火啟程</div>
+                <div class="timeline-item"><div class="time">08:00 - 08:20</div><div class="event-info"><div class="event-title">集合</div></div></div>
+                <div class="timeline-item"><div class="time">08:25 - 09:40</div><div class="event-info"><div class="event-title">車程出發</div></div></div>
+                <div class="timeline-item"><div class="time">10:00 - 12:00</div><div class="event-info"><div class="event-title">Closing</div></div></div>
+                <div class="timeline-item"><div class="time">12:00 - 13:00</div><div class="event-info"><div class="event-title">午餐時間</div></div></div>
+                <div class="timeline-item"><div class="time">13:00 - 14:00</div><div class="event-info"><div class="event-title">手作體驗</div></div></div>
+                <div class="timeline-item"><div class="time">14:00 - 15:00</div><div class="event-info"><div class="event-title">運動</div></div></div>
+                <div class="timeline-item"><div class="time">15:00 - 16:00</div><div class="event-info"><div class="event-title">下午茶</div></div></div>
+                <div class="timeline-item"><div class="time">16:00 - 17:00</div><div class="event-info"><div class="event-title" style="color:var(--brand-green);">入圈 (自然圈農場)</div></div></div>
+                <div class="timeline-item"><div class="time">18:00 - 21:00</div><div class="event-info"><div class="event-title" style="color:var(--brand-gold);">星空晚宴 🪩 Y2K 主題派對</div><div class="event-sub" style="color:#FF85CE;">現場頒發 🏆 最佳裝扮獎！</div></div></div>
+                
+                <div class="day-header" style="margin-top: 20px;">DAY 2 - 12/29 草原對決</div>
+                <div class="timeline-item"><div class="time">09:00 - 12:00</div><div class="event-info"><div class="event-title">Launching</div><div class="event-sub">自然圈會議</div></div></div>
+                <div class="timeline-item"><div class="time">12:00 - 13:30</div><div class="event-info"><div class="event-title">午餐 Buffet</div></div></div>
+                <div class="timeline-item"><div class="time">13:30 - 17:00</div><div class="event-info"><div class="event-title" style="color:var(--brand-blue);">草原運動會</div></div></div>
+                <div class="timeline-item"><div class="time">17:00</div><div class="event-info"><div class="event-title">回迪卡儂</div><div class="event-sub">平安賦歸</div></div></div>
+            `;
+        } 
+        else if (type === 'notice') {
+            titleEl.innerText = "📢 村莊佈告欄";
+            bodyEl.innerHTML = `
+                <div class="day-header">📜 入圈須知 (營區規範)</div>
+                <ul class="notice-list">
+                    <li class="rule-item">
+                        <span class="rule-title">🚭 菸酒規範</span>
+                        • 園區皆禁止吸菸，另設有吸菸區（於園區內吸菸將收取清潔費 <span class="rule-warn">$1,000</span>）。<br>
+                        • 酒品依人頭計算，每人可攜帶 <span class="rule-warn">500ml</span>，超過需酌收 <span class="rule-warn">$1,200/圈</span> 回收清潔費（亦可於吧台消費 $1,200 折抵）。
+                    </li>
+                    <li class="rule-item">
+                        <span class="rule-title">🤫 寧靜規範</span>
+                        • 每日 <span class="rule-warn">23:00</span> 起為「寧靜時段」，請降低音量並接受勸導（屢勸不聽園區有權驅趕且恕不退費）。<br>
+                        • 園區內禁用 KTV / DJ 檯 / 大型音響設備。
+                    </li>
+                    <li class="rule-item">
+                        <span class="rule-title">🍽️ 餐食規範</span>
+                        • 園區禁止攜帶生食肉品、派對餐食（<span style="color:var(--brand-green);">零食 / 宵夜可攜帶</span>）。
+                    </li>
+                    <li class="rule-item">
+                        <span class="rule-title">🎲 桌遊規範</span>
+                        • 園區內禁止賭博 / 麻將 / 骰盅 / 牌九等行為。
+                    </li>
+                    <li class="rule-item">
+                        <span class="rule-title">🐾 寵物規範</span>
+                        • 農場為寵物友善空間，請隨手清潔大小便。<br>
+                        • 公共區域請牽繫繩；寵物入帳請自備寢具，請勿上床翻滾。
+                    </li>
+                </ul>
+
+                <div class="day-header" style="margin-top: 15px;">🎒 行前裝備提醒</div>
+                <ul class="notice-list">
+                    <li><b style="color:#FF85CE;">晚宴戰袍：</b>Day 1 晚宴主題為 <b>Y2K 風格</b>，記得準備最潮穿搭搶奪「最佳裝扮獎」！</li>
+                    <li><b style="color:var(--brand-gold);">保暖裝備：</b>山區早晚溫差大，防寒外套不可少。</li>
+                    <li><b style="color:var(--brand-gold);">個人物資：</b>響應環保，請自備牙膏、牙刷與毛巾。</li>
+                    <li><b style="color:var(--brand-gold);">補水道具：</b>營區有飲水機，請帶上自己的水壺。</li>
+                    <li><b style="color:var(--brand-gold);">戰鬥服裝：</b>D2 有草原運動會，記得穿著好活動的服裝與跑鞋。</li>
+                    <li><b style="color:var(--brand-green);">必備心態：</b>帶著一顆準備好好放鬆與同樂的心！</li>
+                </ul>
+            `;
+        }
+        else if (type === 'neighbors') {
+            if (REVEAL_CIRCLES) {
+                titleEl.innerText = "⛺ 好鄰居營地揭曉";
+                renderCircleRevealModal();
+            } else {
+                titleEl.innerText = "⛺ 好鄰居許願池";
+                renderWishlistModal();
+            }
+        }
+        else if (type === 'vote') {
+            titleEl.innerText = "🗳️ 村莊投票所";
+            bodyEl.innerHTML = `
+                <iframe class="vote-iframe" src="${VOTE_FORM_URL}?embedded=true">載入中…</iframe>
+                <a class="vote-fallback-btn" href="${VOTE_FORM_URL}" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> 如果畫面無法顯示，點此另開表單填寫
+                </a>
+            `;
+        }
+        else if (type === 'intel') {
+            titleEl.innerText = "🔮 星空占卜屋";
+            bodyEl.innerHTML = `
+                <p id="intel-count" style="font-size:13px; color:var(--brand-green); margin-bottom:12px; text-align:center; font-weight:700;">正在感應已報到的村民... 🌌</p>
+                <div id="villager-list" class="villager-chips"></div>
+                <div id="villager-card" style="display:none; background: rgba(0,0,0,0.3); border-radius: 16px; padding: 25px 20px; text-align:center; border: 1px solid rgba(243,201,105,0.2);"></div>
+            `;
+            fetchProfiles();
+        }
+        else if (type === 'teams') {
+            titleEl.innerText = "⚔️ 星空競技場";
+            bodyEl.innerHTML = `
+                <div class="locked-state">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>戰隊編組中...</h3>
+                    <p>各路英雄的運動會分組名單<br>正在等待組長們最後確認。<br>準備好你的熱血，敬請期待！</p>
+                </div>
+            `;
+        }
+        else if (type === 'chat') {
+            titleEl.innerText = "💬 村民集會所";
+            bodyEl.innerHTML = `
+                <div class="chat-container" id="chat-box">
+                    <div style="text-align:center; color:#888; padding:20px;">讀取星空電波中... 🌌</div>
+                </div>
+                <div class="msg-input-area">
+                    <input type="text" id="chat-input" class="msg-input" placeholder="對大家說點什麼..." autocomplete="off">
+                    <button class="msg-send" onclick="sendMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            `;
+            fetchChatMessages();
+            setTimeout(() => {
+                const inputEl = document.getElementById('chat-input');
+                if(inputEl) inputEl.addEventListener('keypress', e => { if (e.key === 'Enter') sendMsg(); });
+            }, 100);
+        }
+
+        document.getElementById('modal-wrapper').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('modal-wrapper').classList.remove('open');
+    }
+
+    // Y2K 穿搭圖庫與全螢幕放大
+    function stepGallery(delta) {
+        const nextIdx = (currentGalleryIdx + delta + Y2K_GALLERY.length) % Y2K_GALLERY.length;
+        selectGallery(nextIdx);
+    }
+
+    function selectGallery(idx) {
+        currentGalleryIdx = idx;
+        const item = Y2K_GALLERY[idx];
+        const imgEl = document.getElementById('gallery-main-img');
+        const titleEl = document.getElementById('gallery-cap-title');
+        const subEl = document.getElementById('gallery-cap-sub');
+        if (imgEl) {
+            imgEl.src = item.src;
+            imgEl.alt = item.title;
+        }
+        if (titleEl) titleEl.innerText = `${item.title} (${idx + 1}/${Y2K_GALLERY.length})`;
+        if (subEl) subEl.innerText = item.desc;
+
+        document.querySelectorAll('#gallery-thumbs .g-thumb').forEach((el, i) => {
+            el.classList.toggle('active', i === idx);
+        });
+    }
+
+    function openLightboxUrl(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox-wrap').classList.add('open');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox-wrap').classList.remove('open');
+    }
+
+    // ==========================================
+    // 四區分圈開獎揭曉 (REVEAL_CIRCLES = true 時啟用)
+    // ==========================================
+    function renderCircleRevealModal(selectedIdx = null) {
+        const bodyEl = document.getElementById('modal-body');
+
+        // 找出目前登入者所屬的區域
+        const myZoneIdx = CAMP_ZONES.findIndex(z => 
+            z.members.some(m => m.toLowerCase() === currentUser.toLowerCase())
+        );
+
+        if (selectedIdx === null) {
+            activeZoneIdx = myZoneIdx >= 0 ? myZoneIdx : 0;
+        } else {
+            activeZoneIdx = selectedIdx;
+        }
+
+        const myZone = myZoneIdx >= 0 ? CAMP_ZONES[myZoneIdx] : null;
+        const bannerHtml = myZone
+            ? `<div class="award-banner" style="border-color:rgba(122,255,166,0.5); background:linear-gradient(135deg, rgba(122,255,166,0.18) 0%, rgba(243,201,105,0.18) 100%);">
+                 <h3 style="color:var(--brand-green);">🎉 ${currentUser}，歡迎入住【${myZone.name}】！</h3>
+                 <p>點擊地圖上的帳篷標記，可切換查看其他區域的好鄰居名單</p>
+               </div>`
+            : `<div class="award-banner">
+                 <h3>⛺ 四區營地分圈結果公布</h3>
+                 <p>點擊地圖上的帳篷標記，查看各區好鄰居名單！</p>
+               </div>`;
+
+        const pinsHtml = CAMP_ZONES.map((z, idx) => {
+            const isMy = idx === myZoneIdx;
+            const isActive = idx === activeZoneIdx;
+            return `
+                <button class="zone-pin ${isMy ? 'my-zone' : ''} ${isActive ? 'active' : ''}"
+                        style="top:${z.pos.top}; left:${z.pos.left};"
+                        onclick="renderCircleRevealModal(${idx})">
+                    ${isMy ? '★ ' : ''}${z.id} 圈
+                </button>
+            `;
+        }).join('');
+
+        const tabsHtml = CAMP_ZONES.map((z, idx) => `
+            <button class="zone-tab ${idx === activeZoneIdx ? 'active' : ''}" onclick="renderCircleRevealModal(${idx})">
+                ${idx === myZoneIdx ? '★ ' : ''}${z.id} 圈 (${z.members.length}人)
+            </button>
+        `).join('');
+
+        const currentZone = CAMP_ZONES[activeZoneIdx];
+        const membersHtml = currentZone.members.length > 0
+            ? currentZone.members.map(name => {
+                const isMe = name.toLowerCase() === currentUser.toLowerCase();
+                const prof = cachedProfiles.find(p => p.name.toLowerCase() === name.toLowerCase());
+                const icon = prof ? prof.avatar : (isMe ? currentAvatar : '⛺');
+                return `<div class="zone-member-pill ${isMe ? 'is-me' : ''}">${icon} ${name}${isMe ? ' (我)' : ''}</div>`;
+            }).join('')
+            : `<div style="color:#888; font-size:13px; padding:10px;">此區域名單尚未填入</div>`;
+
+        bodyEl.innerHTML = `
+            ${bannerHtml}
+            <div class="camp-map-wrap">
+                <img src="${CAMP_MAP_IMG}" alt="營區四圈分布圖" onclick="openLightboxUrl('${CAMP_MAP_IMG}')">
+                ${pinsHtml}
+            </div>
+            <div class="zone-tabs">${tabsHtml}</div>
+            <div class="zone-roster-card">
+                <div style="font-size:15px; font-weight:900; color:var(--brand-gold);">${currentZone.name}</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:3px;">同圈好鄰居名單（共 ${currentZone.members.length} 位）</div>
+                <div class="zone-members-grid">${membersHtml}</div>
+            </div>
+        `;
+    }
+
+    // 好鄰居許願池
+    function renderWishlistModal(forceEdit = false) {
+        const bodyEl = document.getElementById('modal-body');
+        let savedWish = null;
+        try { savedWish = localStorage.getItem(WISH_STORAGE_KEY); } catch (e) {}
+
+        const mapPreviewHtml = `
+            <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1); text-align:center;">
+                <div style="font-size:12px; font-weight:700; color:var(--brand-gold); margin-bottom:8px;">
+                    🗺️ 營區最終將分為以下四個區域（點擊地圖可放大）
+                </div>
+                <div class="camp-map-wrap" style="margin-bottom:0;">
+                    <img src="${CAMP_MAP_IMG}" alt="營區四圈分布圖" style="cursor:zoom-in;" onclick="openLightboxUrl('${CAMP_MAP_IMG}')">
+                    ${CAMP_ZONES.map(z => `<span class="zone-pin" style="top:${z.pos.top}; left:${z.pos.left}; pointer-events:none;">${z.id} 圈</span>`).join('')}
+                </div>
+            </div>
+        `;
+
+        if (savedWish && !forceEdit) {
+            const mates = JSON.parse(savedWish);
+            const tagsHtml = mates.map(m => `<span class="done-tag">${m}</span>`).join('');
+            bodyEl.innerHTML = `
+                <div class="wish-done-box">
+                    <i class="fa-solid fa-paper-plane" style="font-size: 48px; color: var(--brand-green); margin-bottom: 14px;"></i>
+                    <h3 style="color: var(--brand-gold); font-size: 18px; margin-bottom: 8px;">願望清單已秘密送達村長！</h3>
+                    <p style="font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6;">
+                        許願村民：<b>${currentUser}</b><br>以下是您挑選的 10 位好鄰居：
+                    </p>
+                    <div class="done-tags">${tagsHtml}</div>
+                    <button class="btn-secondary" onclick="renderWishlistModal(true)">
+                        <i class="fa-solid fa-rotate-left"></i> 重新挑選名單
+                    </button>
+                </div>
+                ${mapPreviewHtml}
+            `;
+            return;
+        }
+
+        selectedMates = [];
+        bodyEl.innerHTML = `
+            <p class="wish-intro">
+                許願村民：<b style="color:var(--brand-gold);">${currentUser}</b><br>
+                請點選 <b style="color:var(--brand-green); font-size:15px;">10</b> 位你最想一起當「好鄰居」的夥伴<br>
+                <span style="font-size:11px; color:#888;">(名單完全匿名直達主辦單位，保密防諜！)</span>
+            </p>
+            <div class="wish-counter-wrap">
+                <div class="wish-counter">已挑選：<span id="wish-count" style="color:var(--brand-gold);">0</span> / 10</div>
+            </div>
+            <div class="wish-grid" id="wish-grid"></div>
+            <button class="btn-primary" id="wish-submit-btn" onclick="submitWishlist()" disabled>還需挑選 10 位夥伴</button>
+            ${mapPreviewHtml}
+        `;
+
+        const grid = document.getElementById('wish-grid');
+        STORE_MEMBERS.forEach(name => {
+            const chip = document.createElement('div');
+            chip.className = 'wish-chip';
+            chip.innerText = name;
+            chip.onclick = () => toggleWishMate(name, chip);
+            grid.appendChild(chip);
+        });
+    }
+
+    function toggleWishMate(name, chipEl) {
+        const idx = selectedMates.indexOf(name);
+        if (idx > -1) {
+            selectedMates.splice(idx, 1);
+            chipEl.classList.remove('selected');
+        } else {
+            if (selectedMates.length >= 10) return;
+            selectedMates.push(name);
+            chipEl.classList.add('selected');
+        }
+
+        const count = selectedMates.length;
+        const countEl = document.getElementById('wish-count');
+        const gridEl = document.getElementById('wish-grid');
+        const btnEl = document.getElementById('wish-submit-btn');
+
+        countEl.innerText = count;
+        if (count === 10) {
+            countEl.style.color = "var(--brand-green)";
+            gridEl.classList.add('full');
+            btnEl.disabled = false;
+            btnEl.innerText = "悄悄送出願望清單";
+        } else {
+            countEl.style.color = "var(--brand-gold)";
+            gridEl.classList.remove('full');
+            btnEl.disabled = true;
+            btnEl.innerText = `還需挑選 ${10 - count} 位夥伴`;
+        }
+    }
+
+    function submitWishlist() {
+        const btnEl = document.getElementById('wish-submit-btn');
+        btnEl.innerText = "傳送中...";
+        btnEl.disabled = true;
+
+        const matesStr = selectedMates.join('、');
+        const requestUrl = `${WISHLIST_API_URL}?name=${encodeURIComponent(currentUser)}&mates=${encodeURIComponent(matesStr)}`;
+
+        fetch(requestUrl, { mode: 'no-cors' })
+            .then(() => {
+                try { localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(selectedMates)); } catch (e) {}
+                renderWishlistModal(false);
+            })
+            .catch(() => {
+                alert("傳送似乎遇到一點問題，請檢查網路連線或稍後再試！");
+                btnEl.innerText = "悄悄送出願望清單";
+                btnEl.disabled = false;
+            });
+    }
+
+    // 村民圖鑑
+    function fetchProfiles() {
+        fetch(`${API_URL}?action=getProfiles`)
+            .then(res => res.json())
+            .then(data => {
+                cachedProfiles = data;
+                const countEl = document.getElementById('intel-count');
+                const listEl = document.getElementById('villager-list');
+                
+                countEl.innerText = `目前已有 ${data.length} 位村民完成報到！(點擊名字偷看資料)`;
+                listEl.innerHTML = '';
+
+                if (data.length === 0) {
+                    listEl.innerHTML = '<div style="color:#888; font-size:13px;">還沒有人報到喔！</div>';
+                    return;
+                }
+
+                data.forEach((v, index) => {
+                    const chip = document.createElement('div');
+                    chip.className = 'v-chip';
+                    chip.innerText = `${v.avatar} ${v.name}`;
+                    chip.onclick = () => showVillagerCard(index);
+                    listEl.appendChild(chip);
+                });
+            })
+            .catch(() => {
+                document.getElementById('intel-count').innerText = "讀取失敗，請確認後台已發布新版本！";
+            });
+    }
+
+    function showVillagerCard(index) {
+        const v = cachedProfiles[index];
+        const card = document.getElementById('villager-card');
+        card.style.display = 'block';
+        card.innerHTML = `
+            <div style="font-size: 50px; margin-bottom: 5px;">${v.avatar}</div>
+            <div style="font-size: 12px; color: var(--brand-gold); font-weight: 700; letter-spacing:1px;">${v.title}</div>
+            <h3 style="margin: 5px 0 15px 0; font-size: 24px; color: white;">${v.name}</h3>
+            <div style="display:inline-block; background: rgba(255,255,255,0.1); padding: 6px 18px; border-radius: 20px; font-size:14px; margin-bottom:20px; color:var(--brand-green); font-weight:900; border: 1px solid rgba(122,255,166,0.3);">${v.job}</div>
+            
+            <div style="padding: 0 10px;">
+                <div class="stat-row"><div class="stat-label">❤️ 體力</div><div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-hp" style="background:var(--brand-red);"></div></div><div class="stat-val" style="color:var(--brand-red);">${v.hp}</div></div>
+                <div class="stat-row"><div class="stat-label">✨ 魔力</div><div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-mp" style="background:var(--brand-blue);"></div></div><div class="stat-val" style="color:var(--brand-blue);">${v.mp}</div></div>
+                <div class="stat-row"><div class="stat-label">🍳 廚藝</div><div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-cook" style="background:#FF9F1C;"></div></div><div class="stat-val" style="color:#FF9F1C;">${v.cook}</div></div>
+                <div class="stat-row"><div class="stat-label">💤 睡意</div><div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-sleep" style="background:#B48EAD;"></div></div><div class="stat-val" style="color:#B48EAD;">${v.sleep}</div></div>
+            </div>
+        `;
+        setTimeout(() => {
+            document.getElementById('bar-hp').style.width = v.hp + '%';
+            document.getElementById('bar-mp').style.width = v.mp + '%';
+            document.getElementById('bar-cook').style.width = v.cook + '%';
+            document.getElementById('bar-sleep').style.width = v.sleep + '%';
+        }, 50);
+    }
+
+    // 留言板
+    function fetchChatMessages() {
+        fetch(`${API_URL}?action=readChat`)
+            .then(res => res.json())
+            .then(data => {
+                const chatBox = document.getElementById('chat-box');
+                chatBox.innerHTML = '';
+                if(data.length === 0) {
+                    chatBox.innerHTML = '<div style="text-align:center; color:#888; padding:20px;">集會所目前空無一人，快來搶頭香！</div>';
+                }
+                data.forEach(m => {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'msg-bubble' + (m.name === currentUser ? ' me' : '');
+                    msgDiv.innerHTML = `<div class="msg-name">${m.name} ${m.avatar}</div>${m.msg}`;
+                    chatBox.appendChild(msgDiv);
+                });
+                chatBox.scrollTop = chatBox.scrollHeight;
+            })
+            .catch(() => {
+                document.getElementById('chat-box').innerHTML = '<div style="text-align:center; color:#888; padding:20px;">讀取失敗，請檢查網路連線。</div>';
+            });
+    }
+
+    function sendMsg() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if(!text) return;
+
+        const chatBox = document.getElementById('chat-box');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg-bubble me';
+        msgDiv.innerHTML = `<div class="msg-name">${currentUser} ${currentAvatar}</div>${text}`;
+        
+        if(chatBox.innerHTML.includes('目前空無一人') || chatBox.innerHTML.includes('讀取星空電波中')) {
+            chatBox.innerHTML = '';
+        }
+        
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        input.value = '';
+        
+        const sendUrl = `${API_URL}?action=sendChat&name=${encodeURIComponent(currentUser)}&avatar=${encodeURIComponent(currentAvatar)}&msg=${encodeURIComponent(text)}`;
+        fetch(sendUrl).catch(e => console.log("發送失敗", e));
+    }
+</script>
+</body>
+</html>
