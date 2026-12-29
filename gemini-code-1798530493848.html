@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>C&L 星空記憶牆 | 12/28–12/29 回顧</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:ital,wght@0,700;0,900;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-1: #0B132B;
+            --bg-2: #162040;
+            --card-bg: rgba(24, 34, 62, 0.86);
+            --card-soft: rgba(11, 19, 43, 0.55);
+            --gold: #F3C969;
+            --green: #7AFFA6;
+            --blue: #4DCCFF;
+            --pink: #FF85CE;
+            --orange: #FF8A5B;
+            --red: #FF6B6B;
+            --muted: rgba(255, 255, 255, 0.68);
+            --line: rgba(255, 255, 255, 0.14);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at 20% 0%, rgba(77, 204, 255, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 15%, rgba(255, 133, 206, 0.14) 0%, transparent 40%),
+                        linear-gradient(160deg, #0B132B 0%, #141E3A 55%, #1C2541 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-appearance: none;
+            appearance: none;
+            color: #FFFFFF;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 25px 35px, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 85px 120px, #eee, transparent),
+                radial-gradient(2px 2px at 150px 60px, #FFE8A3, transparent),
+                radial-gradient(1.5px 1.5px at 180px 175px, #9EE8FF, transparent);
+            background-repeat: repeat;
+            background-size: 220px 220px;
+            animation: twinkle 4.5s infinite alternate;
+        }
+        @keyframes twinkle { 0% { opacity: 0.28; } 100% { opacity: 0.78; } }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(145deg, rgba(28, 39, 72, 0.92) 0%, rgba(16, 26, 54, 0.92) 100%);
+            border: 1.5px solid rgba(243, 201, 105, 0.42);
+            border-radius: 26px;
+            padding: 24px 18px 20px;
+            text-align: center;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(122, 255, 166, 0.14);
+            border: 1px solid rgba(122, 255, 166, 0.45);
+            color: var(--green);
+            padding: 4px 13px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 27px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 1px;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .hero-sub {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .chant-badge {
+            display: inline-block;
+            font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 0.6px;
+            color: #0B132B;
+            background: linear-gradient(135deg, #F3C969 0%, #4DCCFF 100%);
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(77, 204, 255, 0.25);
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: #060B18;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .video-frame video {
+            width: 100%;
+            max-height: 380px;
+            display: block;
+            object-fit: cover;
+            background: #060B18;
+        }
+
+        .sound-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: rgba(11, 19, 43, 0.82);
+            border: 1px solid rgba(243, 201, 105, 0.6);
+            color: var(--gold);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: 0.18s;
+        }
+        .sound-btn:active { transform: scale(0.94); }
+
+        .video-fallback {
+            display: none;
+            padding: 28px 18px;
+            background: linear-gradient(135deg, #0066CC 0%, #1B3B82 55%, #0B132B 100%);
+            text-align: center;
+        }
+        .video-fallback .vf-emoji { font-size: 40px; margin-bottom: 6px; }
+        .video-fallback .vf-big {
+            font-family: 'Montserrat', sans-serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 20px;
+            color: #FFFFFF;
+            margin-bottom: 5px;
+        }
+        .video-fallback .vf-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.85); }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .kpi-card {
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 11px 8px;
+        }
+        .kpi-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        .kpi-label { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+
+        /* --- Card Sections --- */
+        .panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 22px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-sub { font-size: 12px; color: var(--muted); }
+
+        /* --- Highlight Bar Chart --- */
+        .rank-list { display: flex; flex-direction: column; gap: 10px; }
+        .rank-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+        .rank-label { width: 130px; flex-shrink: 0; font-weight: 700; color: rgba(255,255,255,0.92); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rank-bar-bg { flex: 1; height: 10px; background: rgba(0, 0, 0, 0.45); border-radius: 999px; overflow: hidden; }
+        .rank-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--pink)); transition: width 0.7s ease; }
+        .rank-val { width: 42px; text-align: right; font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--green); font-size: 12px; flex-shrink: 0; }
+
+        /* --- Form --- */
+        .mode-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .mode-btn {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: rgba(0, 0, 0, 0.36);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .mode-btn.active {
+            background: rgba(243, 201, 105, 0.2);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .field { margin-bottom: 16px; }
+        .field-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .field-label .hint { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+        .input, .select, .textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.48);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            color: #FFFFFF;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 14.5px;
+            padding: 12px 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(243, 201, 105, 0.18);
+        }
+        .select option { background: #1C2541; color: #FFFFFF; }
+        .textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+        .chip-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.92);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.16s;
+        }
+        .chip-btn:active { transform: scale(0.95); }
+        .chip-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #0B132B;
+            box-shadow: 0 0 12px rgba(243, 201, 105, 0.35);
+        }
+        .chip-btn.mood.active {
+            background: linear-gradient(135deg, #FF85CE 0%, #F3C969 100%);
+            border-color: #FFE5B4;
+            color: #0B132B;
+        }
+
+        .star-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .star-btn {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.16s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            filter: grayscale(1) opacity(0.45);
+        }
+        .star-btn.lit { filter: none; border-color: rgba(243, 201, 105, 0.65); background: rgba(243, 201, 105, 0.16); transform: scale(1.06); }
+        .star-text { font-size: 12.5px; font-weight: 800; color: var(--green); margin-left: 4px; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #F3C969 0%, #FF8A5B 100%);
+            color: #0B132B;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(243, 201, 105, 0.3);
+            transition: 0.2s;
+        }
+        .submit-btn:active:not(:disabled) { transform: scale(0.97); }
+        .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+        .form-msg {
+            display: none;
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .form-msg.ok { display: block; background: rgba(122, 255, 166, 0.14); border: 1px solid rgba(122, 255, 166, 0.48); color: var(--green); }
+        .form-msg.err { display: block; background: rgba(255, 107, 107, 0.16); border: 1px solid rgba(255, 107, 107, 0.52); color: #FFB3B3; }
+
+        /* --- Wall Toolbar --- */
+        .wall-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .act-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #FFFFFF;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.16s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .act-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .act-btn:active { transform: scale(0.95); }
+        .act-btn.rand {
+            background: linear-gradient(135deg, rgba(77, 204, 255, 0.24), rgba(155, 93, 229, 0.28));
+            border-color: rgba(77, 204, 255, 0.55);
+            color: #C8F0FF;
+        }
+        .act-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #0B132B;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+        .filter-pill {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.35);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .filter-pill.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #0B132B;
+        }
+
+        .wall-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        @media (min-width: 680px) {
+            .wall-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .mem-card {
+            background: rgba(11, 19, 43, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 3px solid var(--gold);
+            border-radius: 18px;
+            padding: 16px 15px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.2s, border-color 0.2s;
+            animation: cardPop 0.35s ease;
+        }
+        .mem-card:hover { transform: translateY(-2px); border-color: rgba(243, 201, 105, 0.55); }
+        .mem-card.highlight-new { box-shadow: 0 0 24px rgba(122, 255, 166, 0.45); border-color: var(--green); }
+        @keyframes cardPop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .mem-top { display: flex; align-items: center; gap: 10px; }
+        .mem-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .mem-meta { flex: 1; min-width: 0; }
+        .mem-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .mem-name { font-size: 14.5px; font-weight: 900; color: #FFFFFF; }
+        .mini-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .mem-time { font-size: 11px; color: rgba(255, 255, 255, 0.5); margin-top: 2px; }
+        .mem-stars { font-size: 12px; letter-spacing: 1px; flex-shrink: 0; }
+
+        .mem-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+        .mem-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(77, 204, 255, 0.14);
+            border: 1px solid rgba(77, 204, 255, 0.35);
+            color: #B8ECFF;
+        }
+        .mem-mood {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 133, 206, 0.16);
+            border: 1px solid rgba(255, 133, 206, 0.4);
+            color: #FFB6E3;
+        }
+
+        .mem-story {
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.94);
+            white-space: pre-wrap;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .mem-shoutout {
+            background: rgba(243, 201, 105, 0.11);
+            border-left: 3px solid var(--gold);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            color: #FFE9B0;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .mem-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+        .like-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.16s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .like-btn:active { transform: scale(0.92); }
+        .like-btn.liked {
+            background: rgba(255, 107, 138, 0.26);
+            border-color: #FF85A2;
+            color: #FFC1D0;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 34px 16px;
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.7;
+            background: rgba(0, 0, 0, 0.24);
+            border-radius: 16px;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+        }
+
+        .backend-warn {
+            display: none;
+            background: rgba(255, 209, 102, 0.12);
+            border: 1px solid rgba(255, 209, 102, 0.5);
+            color: #FFE4A3;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        /* --- Random Spotlight Modal --- */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 8, 20, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s ease;
+        }
+        .modal-bg.open { opacity: 1; visibility: visible; }
+        .modal-box {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(155deg, #1E2A4E 0%, #111936 100%);
+            border: 2px solid var(--gold);
+            border-radius: 26px;
+            padding: 24px 20px;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(243, 201, 105, 0.22);
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-head {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .modal-actions .act-btn { flex: 1; justify-content: center; padding: 11px 14px; font-size: 13px; }
+
+        .footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="wrap">
+        <!-- Hero -->
+        <header class="hero">
+            <div class="hero-pill">✨ 12/28 – 12/29・兩天一夜圓滿落幕</div>
+            <h1 class="hero-title">C&amp;L 星空記憶牆</h1>
+            <p class="hero-sub">從後倉集合、手作體驗、Y2K 晚宴到草原運動會<br>留下這兩天最讓你印象深刻的瞬間吧！</p>
+            <div class="chant-badge">📣 "What time is it? GAME TIME!!"</div>
+
+            <div class="video-frame" id="video-frame">
+                <video id="hero-video" src="" playsinline loop muted autoplay controls preload="metadata"></video>
+                <button type="button" class="sound-btn" id="sound-btn" onclick="toggleVideoSound()">🔊 開啟原聲</button>
+                <div class="video-fallback" id="video-fallback">
+                    <div class="vf-emoji">🎉</div>
+                    <div class="vf-big">WHAT TIME IS IT? GAME TIME!</div>
+                    <div class="vf-sub">謝謝每一位一起熱血、一起大笑的新竹店夥伴！</div>
+                </div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpi-total">0</div>
+                    <div class="kpi-label">則星空回憶</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpi-likes">0</div>
+                    <div class="kpi-label">次共鳴愛心</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpi-rating">-</div>
+                    <div class="kpi-label">平均開心指數</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Backend status banner -->
+        <div class="backend-warn" id="backend-warn">
+            ⚠️ 目前後台尚未開通「活動回顧」分頁，請主辦先將最新 <code>程式碼.gs</code> 貼進 Google Apps Script 並部署為「新版本」，大家送出的回憶就會即時同步到試算表囉！
+        </div>
+
+        <!-- Submit Form -->
+        <section class="panel" id="form-panel">
+            <div class="panel-head">
+                <div>
+                    <h2 class="panel-title">✍️ 寫下我的兩天一夜回憶</h2>
+                    <div class="panel-sub">填完送出後會立刻出現在下方記憶牆，歡迎大家互相按愛心！</div>
+                </div>
+            </div>
+
+            <div class="mode-toggle">
+                <button type="button" class="mode-btn active" id="mode-named" onclick="setAnonMode(false)">👤 具名分享</button>
+                <button type="button" class="mode-btn" id="mode-anon" onclick="setAnonMode(true)">🕵️ 匿名分享</button>
+            </div>
+
+            <div id="identity-fields">
+                <div class="field">
+                    <div class="field-label"><span>你是哪位夥伴？</span><span class="hint">可選名單或自填暱稱</span></div>
+                    <input type="text" id="inp-name" class="input" list="member-list" placeholder="請輸入你的名字（例：Hannah、小池）" autocomplete="off" oninput="autoMatchMember()">
+                    <datalist id="member-list"></datalist>
+                </div>
+            </div>
+
+            <div class="two-col field">
+                <div>
+                    <div class="field-label"><span>住宿圈別</span><span class="hint">選填</span></div>
+                    <select id="inp-zone" class="select">
+                        <option value="">不顯示</option>
+                        <option value="A 圈">A 圈</option>
+                        <option value="B 圈">B 圈</option>
+                        <option value="C 圈">C 圈</option>
+                        <option value="D 圈">D 圈</option>
+                    </select>
+                </div>
+                <div>
+                    <div class="field-label"><span>運動會戰隊</span><span class="hint">選填</span></div>
+                    <select id="inp-team" class="select">
+                        <option value="">不顯示</option>
+                        <option value="粉隊">💖 粉隊</option>
+                        <option value="黃隊">🌟 黃隊</option>
+                        <option value="藍隊">🌊 藍隊</option>
+                        <option value="綠隊">🐉 綠隊</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label"><span>最讓你印象深刻的環節？（可多選）</span><span class="hint" id="tag-hint">已選 0 項</span></div>
+                <div class="chip-group" id="tag-chips"></div>
+            </div>
+
+            <div class="field">
+                <div class="field-label"><span>此刻的心情是？</span><span class="hint">選填</span></div>
+                <div class="chip-group" id="mood-chips"></div>
+            </div>
+
+            <div class="field">
+                <div class="field-label"><span>幫這兩天打個星星 ⭐</span><span class="hint">點選評分</span></div>
+                <div class="star-row" id="star-row">
+                    <button type="button" class="star-btn lit" data-val="1" onclick="setRating(1)">⭐</button>
+                    <button type="button" class="star-btn lit" data-val="2" onclick="setRating(2)">⭐</button>
+                    <button type="button" class="star-btn lit" data-val="3" onclick="setRating(3)">⭐</button>
+                    <button type="button" class="star-btn lit" data-val="4" onclick="setRating(4)">⭐</button>
+                    <button type="button" class="star-btn lit" data-val="5" onclick="setRating(5)">⭐</button>
+                    <span class="star-text" id="star-text">5 分・超讚爆表！</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label"><span>這兩天最印象深刻的事情 *</span><span class="hint" id="char-count">0 / 280</span></div>
+                <textarea id="inp-story" class="textarea" maxlength="280" placeholder="寫下最難忘的畫面、爆笑金句、Y2K 驚人穿搭、超罩的隊友，或任何想留作紀念的瞬間..." oninput="handleStoryInput()"></textarea>
+            </div>
+
+            <div class="field">
+                <div class="field-label"><span>💌 想偷偷感謝或點名哪位夥伴？</span><span class="hint">選填・最多 60 字</span></div>
+                <input type="text" id="inp-shoutout" class="input" maxlength="60" placeholder="例：謝謝籌備組辛苦了！／誇誇黃隊全員超 Carry！">
+            </div>
+
+            <button type="button" class="submit-btn" id="submit-btn" onclick="submitMemory()">✨ 寄出我的星空回憶</button>
+            <div class="form-msg" id="form-msg"></div>
+        </section>
+
+        <!-- Highlight Ranking -->
+        <section class="panel" id="rank-panel" style="display:none;">
+            <div class="panel-head">
+                <div>
+                    <h2 class="panel-title">📊 人氣最夯環節排行</h2>
+                    <div class="panel-sub">大家最難忘的瞬間統計（即時更新）</div>
+                </div>
+            </div>
+            <div class="rank-list" id="rank-list"></div>
+        </section>
+
+        <!-- Memory Wall -->
+        <section class="panel" id="wall-panel">
+            <div class="panel-head">
+                <div>
+                    <h2 class="panel-title">🌌 大家的星空記憶牆</h2>
+                    <div class="panel-sub" id="sync-status">同步中...（每 15 秒自動更新）</div>
+                </div>
+                <div class="wall-actions">
+                    <button type="button" class="act-btn rand" onclick="openRandomMemory()">🎲 隨機抽一則</button>
+                    <button type="button" class="act-btn" id="sort-btn" onclick="toggleSort()">🔥 最新分享</button>
+                    <button type="button" class="act-btn" onclick="fetchMemories(true)"><i class="fa-solid fa-rotate-right"></i> 更新</button>
+                </div>
+            </div>
+
+            <div class="filter-bar" id="filter-bar"></div>
+            <div class="wall-grid" id="wall-grid">
+                <div class="empty-state">正在讀取大家的星空回憶... ✨</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            C&amp;L 星空新手村・DEC 28–29 兩天一夜回憶牆<br>
+            What time is it? GAME TIME! 一起期待下一次相聚 💙
+        </footer>
+    </div>
+
+    <!-- Random Memory Spotlight Modal -->
+    <div class="modal-bg" id="random-modal" onclick="if(event.target===this) closeRandomModal()">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeRandomModal()" aria-label="關閉">✕</button>
+            <div class="modal-head">🎲 隨機抽出的星空回憶</div>
+            <div id="random-slot"></div>
+            <div class="modal-actions">
+                <button type="button" class="act-btn rand" onclick="openRandomMemory()">🎲 再抽一則</button>
+                <button type="button" class="act-btn" onclick="closeRandomModal()">關閉</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // 沿用原本星空新手村的同一個 Google Apps Script 後台網址
+    const API_URL = "https://script.google.com/macros/s/AKfycbwK7pdX0rjPjmUwa372MwPuzXwXTYRCScdjWqUgAbFzjRN0_dRwcVso9PTATbL34Ak/exec";
+    // 把 video_1.mov 放在和此 HTML 相同的資料夾，或改成你上傳影片後的直連網址（建議轉成 .mp4 相容度最高）
+    const HERO_VIDEO_URL = "video_1.mov";
+
+    const PROFILE_STORAGE_KEY = "starry_village_profile_v1";
+    const DRAFT_STORAGE_KEY = "starry_recap_draft_v1";
+    const LIKES_STORAGE_KEY = "starry_recap_likes_v1";
+
+    const HIGHLIGHT_TAGS = [
+        { id: "集合＆餐盒", label: "🚌 集合＆餐盒" },
+        { id: "Closing 回顧", label: "📊 Closing 回顧" },
+        { id: "手作體驗", label: "🌿 手作（木棍／苔球）" },
+        { id: "Y2K 晚宴派對", label: "🪩 Y2K 晚宴派對" },
+        { id: "泡腳＆營火夜聊", label: "♨️ 泡腳＆營火夜聊" },
+        { id: "早餐＆Launching", label: "☀️ 早餐＆Launching" },
+        { id: "草原運動會", label: "🏆 草原運動會" },
+        { id: "爆笑瞬間", label: "🤣 爆笑瞬間" },
+        { id: "感動時刻", label: "💖 感動時刻" },
+        { id: "寒流超冷超嗨", label: "🥶 寒流超冷超嗨" }
+    ];
+
+    const MOOD_OPTIONS = [
+        "🥹 超感動", "🤣 笑到流淚", "🔥 熱血炸裂", "🥰 幸福滿滿", "😴 累但超值得", "🌟 還想再玩一次"
+    ];
+
+    const TEAM_COLORS = {
+        "粉隊": "#FF85CE",
+        "黃隊": "#FFD166",
+        "藍隊": "#4DCCFF",
+        "綠隊": "#7AFFA6"
+    };
+
+    const RATING_TEXT = {
+        1: "1 分・還可以更好",
+        2: "2 分・小有遺憾",
+        3: "3 分・不錯的體驗",
+        4: "4 分・超好玩！",
+        5: "5 分・超讚爆表！"
+    };
+
+    const CAMP_ZONES = {
+        "A 圈": ["Jing","Ken","Liz","Taylor","Hannah","Chris","Jiaen","血倫","錢錢","Cora","Erica","Lili","R1"],
+        "B 圈": ["Roy","佳佑","Jack","莎白","宇恆","Joy","小池","Ray","Choco","Sandy","Helen","Nick","Tom"],
+        "C 圈": ["Lars","Jacky","Kelly","Wendy","Cindy","Ash","Billy","Luke","小Lynn","Chloe","小班","興元"],
+        "D 圈": ["Archer","小蔣","Terry","Willy","Judy","Jason","Cary","Toby","Mike","JT.","Henry"]
+    };
+
+    const SPORTS_TEAMS = {
+        "粉隊": ["小Lynn","Ash","錢錢","Jiaen","Kelly","Taylor","Billy","JT.","Ken","Ray","Judy","Mike"],
+        "黃隊": ["Lili","小班","Sandy","莎白","Helen","血倫","Chloe","Jacky","Terry","Chris","宇恆","Henry","Roy"],
+        "藍隊": ["Liz","Wendy","Joy","Cora","Lars","小池","Tom","Willy","Luke","Archer","Toby","Jack"],
+        "綠隊": ["Choco","Jing","Hannah","Cindy","R1","Erica","興元","Nick","Jason","小蔣","Cary","佳佑"]
+    };
+
+    const STORE_MEMBERS = [
+        "Jiaen","Helen","Ken","佳佑","Ray","Cary","Kelly","Erica","Jacky","莎白",
+        "Chris","Lars","Terry","Chloe","Mike","Cindy","Nick","Judy","Cora","血倫",
+        "錢錢","小池","R1","Tom","Jack","Taylor","Ash","小Lynn","Luke","Roy",
+        "Wendy","Sandy","Toby","宇恆","小班","Jason","Joy","JT.","Lili","興元",
+        "Jing","小蔣","Willy","Billy","Archer","Hannah","Liz","Choco","Henry"
+    ];
+
+    const MEMBER_ALIASES = {
+        "佳恩":"Jiaen","哈納":"Hannah","ken嗓":"Ken","克里斯":"Chris","裸一":"Roy","changyu":"小池",
+        "瑞瑞":"Ray","gordon":"Billy","lynnl":"小Lynn","hsingyuan":"興元","toby👽":"Toby",
+        "xigautsaijt":"JT.","xi gau.tsai.jt":"JT.","jiayou":"佳佑","jia-you":"佳佑","jt":"JT.","jt.":"JT.",
+        "錢":"錢錢","qian":"錢錢","qianqian":"錢錢","andrew":"小蔣","蔣":"小蔣","lynn":"小Lynn",
+        "班":"小班","池":"小池","yuheng":"宇恆","yu heng":"宇恆","yu-heng":"宇恆",
+        "xingyuan":"興元","xing-yuan":"興元","xuelun":"血倫","shabai":"莎白","elizabeth":"莎白"
+    };
+
+    let isAnon = false;
+    let selectedTags = [];
+    let selectedMood = "";
+    let selectedRating = 5;
+    let cachedProfiles = [];
+    let allMemories = [];
+    let activeFilter = "全部";
+    let sortMode = "newest";
+    let highlightNewId = null;
+    let pollTimer = null;
+    let isSubmitting = false;
+
+    function escapeHtml(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function normalizeToken(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g, ""); }
+    function resolveCanonicalName(raw) {
+        const clean = String(raw || "").trim();
+        if (!clean) return "";
+        const c = normalizeToken(clean);
+        for (const [k, v] of Object.entries(MEMBER_ALIASES)) {
+            if (normalizeToken(k) === c) return v;
+        }
+        if (c.includes("jt") || c.includes("xigau") || c.includes("tsai")) return "JT.";
+        const exact = STORE_MEMBERS.find(m => normalizeToken(m) === c);
+        if (exact) return exact;
+        const xiao = STORE_MEMBERS.find(m => normalizeToken(m) === "小" + c);
+        return xiao || clean;
+    }
+
+    function getLikedMap() {
+        try { return JSON.parse(localStorage.getItem(LIKES_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function setLikedMap(m) {
+        try { localStorage.setItem(LIKES_STORAGE_KEY, JSON.stringify(m)); } catch (e) {}
+    }
+
+    /* --- Video Setup --- */
+    function initHeroVideo() {
+        const video = document.getElementById("hero-video");
+        const fallback = document.getElementById("video-fallback");
+        const soundBtn = document.getElementById("sound-btn");
+        if (!HERO_VIDEO_URL) {
+            video.style.display = "none";
+            soundBtn.style.display = "none";
+            fallback.style.display = "block";
+            return;
+        }
+        video.src = HERO_VIDEO_URL;
+        video.addEventListener("error", () => {
+            video.style.display = "none";
+            soundBtn.style.display = "none";
+            fallback.style.display = "block";
+        });
+        video.addEventListener("loadeddata", () => {
+            video.style.display = "block";
+            soundBtn.style.display = "inline-flex";
+            fallback.style.display = "none";
+        });
+    }
+    function toggleVideoSound() {
+        const v = document.getElementById("hero-video");
+        const b = document.getElementById("sound-btn");
+        if (!v) return;
+        v.muted = !v.muted;
+        if (!v.muted && v.paused) v.play().catch(() => {});
+        b.textContent = v.muted ? "🔊 開啟原聲" : "🔇 關閉聲音";
+    }
+
+    /* --- Form Controls --- */
+    function initFormUI() {
+        const dl = document.getElementById("member-list");
+        STORE_MEMBERS.forEach(name => {
+            const opt = document.createElement("option");
+            opt.value = name;
+            dl.appendChild(opt);
+        });
+
+        const tagWrap = document.getElementById("tag-chips");
+        HIGHLIGHT_TAGS.forEach(t => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn";
+            btn.textContent = t.label;
+            btn.dataset.id = t.id;
+            btn.onclick = () => toggleTag(t.id, btn);
+            tagWrap.appendChild(btn);
+        });
+
+        const moodWrap = document.getElementById("mood-chips");
+        MOOD_OPTIONS.forEach(m => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn mood";
+            btn.textContent = m;
+            btn.onclick = () => selectMood(m, btn);
+            moodWrap.appendChild(btn);
+        });
+
+        // 嘗試帶入星空新手村本機記憶的角色名字
+        try {
+            const savedProf = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null");
+            if (savedProf && savedProf.name) {
+                document.getElementById("inp-name").value = savedProf.name;
+                autoMatchMember();
+            }
+        } catch (e) {}
+
+        // 還原草稿
+        try {
+            const draft = localStorage.getItem(DRAFT_STORAGE_KEY);
+            if (draft) {
+                document.getElementById("inp-story").value = draft;
+                handleStoryInput();
+            }
+        } catch (e) {}
+    }
+
+    function setAnonMode(anon) {
+        isAnon = anon;
+        document.getElementById("mode-named").classList.toggle("active", !anon);
+        document.getElementById("mode-anon").classList.toggle("active", anon);
+        document.getElementById("identity-fields").style.display = anon ? "none" : "block";
+    }
+
+    function autoMatchMember() {
+        const raw = document.getElementById("inp-name").value.trim();
+        if (!raw) return;
+        const can = resolveCanonicalName(raw).toLowerCase();
+        for (const [zName, list] of Object.entries(CAMP_ZONES)) {
+            if (list.some(m => resolveCanonicalName(m).toLowerCase() === can)) {
+                document.getElementById("inp-zone").value = zName;
+                break;
+            }
+        }
+        for (const [tName, list] of Object.entries(SPORTS_TEAMS)) {
+            if (list.some(m => resolveCanonicalName(m).toLowerCase() === can)) {
+                document.getElementById("inp-team").value = tName;
+                break;
+            }
+        }
+    }
+
+    function toggleTag(id, btn) {
+        const idx = selectedTags.indexOf(id);
+        if (idx > -1) {
+            selectedTags.splice(idx, 1);
+            btn.classList.remove("active");
+        } else {
+            selectedTags.push(id);
+            btn.classList.add("active");
+        }
+        document.getElementById("tag-hint").textContent = `已選 ${selectedTags.length} 項`;
+    }
+
+    function selectMood(mood, btn) {
+        if (selectedMood === mood) {
+            selectedMood = "";
+            btn.classList.remove("active");
+            return;
+        }
+        selectedMood = mood;
+        document.querySelectorAll("#mood-chips .chip-btn").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+    }
+
+    function setRating(val) {
+        selectedRating = val;
+        document.querySelectorAll("#star-row .star-btn").forEach(el => {
+            el.classList.toggle("lit", Number(el.dataset.val) <= val);
+        });
+        document.getElementById("star-text").textContent = RATING_TEXT[val] || `${val} 分`;
+    }
+
+    function handleStoryInput() {
+        const el = document.getElementById("inp-story");
+        document.getElementById("char-count").textContent = `${el.value.length} / 280`;
+        try { localStorage.setItem(DRAFT_STORAGE_KEY, el.value); } catch (e) {}
+    }
+
+    function showFormMsg(text, type) {
+        const el = document.getElementById("form-msg");
+        el.className = `form-msg ${type}`;
+        el.textContent = text;
+    }
+
+    function lookupAvatar(name) {
+        if (isAnon) return "🕵️";
+        const can = resolveCanonicalName(name).toLowerCase();
+        const found = cachedProfiles.find(p => resolveCanonicalName(p.name).toLowerCase() === can);
+        if (found && found.avatar) return found.avatar;
+        try {
+            const lp = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null");
+            if (lp && lp.avatar && resolveCanonicalName(lp.name).toLowerCase() === can) return lp.avatar;
+        } catch (e) {}
+        return "✨";
+    }
+
+    /* --- Submit Memory --- */
+    function submitMemory() {
+        if (isSubmitting) return;
+        const rawName = document.getElementById("inp-name").value.trim();
+        const story = document.getElementById("inp-story").value.trim();
+        const shoutout = document.getElementById("inp-shoutout").value.trim();
+        const zone = document.getElementById("inp-zone").value;
+        const team = document.getElementById("inp-team").value;
+
+        if (!isAnon && !rawName) {
+            showFormMsg("請先輸入你的名字，或切換成「匿名分享」喔！", "err");
+            document.getElementById("inp-name").focus();
+            return;
+        }
+        if (!story) {
+            showFormMsg("請先寫下這兩天最印象深刻的事情再送出喔！", "err");
+            document.getElementById("inp-story").focus();
+            return;
+        }
+
+        const displayName = isAnon ? "神秘旅人" : rawName;
+        const avatar = lookupAvatar(displayName);
+        const tagsStr = selectedTags.join("、");
+
+        const btn = document.getElementById("submit-btn");
+        const origText = btn.textContent;
+        isSubmitting = true;
+        btn.disabled = true;
+        btn.textContent = "⏳ 正在寫入星空記憶牆...";
+
+        const url = `${API_URL}?action=saveMemory`
+            + `&name=${encodeURIComponent(displayName)}`
+            + `&avatar=${encodeURIComponent(avatar)}`
+            + `&zone=${encodeURIComponent(zone)}`
+            + `&team=${encodeURIComponent(team)}`
+            + `&tags=${encodeURIComponent(tagsStr)}`
+            + `&mood=${encodeURIComponent(selectedMood)}`
+            + `&rating=${selectedRating}`
+            + `&story=${encodeURIComponent(story)}`
+            + `&shoutout=${encodeURIComponent(shoutout)}`
+            + `&_t=${Date.now()}`;
+
+        fetch(url)
+            .then(r => r.json())
+            .then(d => {
+                isSubmitting = false;
+                btn.disabled = false;
+                btn.textContent = origText;
+
+                if (d && d.ok === true && d.saved === "memory" && d.item) {
+                    document.getElementById("backend-warn").style.display = "none";
+                    allMemories.unshift(d.item);
+                    highlightNewId = d.item.id;
+                    activeFilter = "全部";
+                    sortMode = "newest";
+                    document.getElementById("sort-btn").textContent = "🔥 最新分享";
+                    renderAllStatsAndWall();
+
+                    // 清空表單內容與草稿（保留姓名、圈別、隊別方便想補第二則）
+                    document.getElementById("inp-story").value = "";
+                    document.getElementById("inp-shoutout").value = "";
+                    selectedTags = [];
+                    selectedMood = "";
+                    document.querySelectorAll("#tag-chips .chip-btn, #mood-chips .chip-btn").forEach(el => el.classList.remove("active"));
+                    document.getElementById("tag-hint").textContent = "已選 0 項";
+                    setRating(5);
+                    handleStoryInput();
+
+                    showFormMsg("🎉 已成功送到星空記憶牆！謝謝你留下這麼棒的回憶～", "ok");
+                    launchConfetti();
+
+                    setTimeout(() => {
+                        const wall = document.getElementById("wall-panel");
+                        if (wall) wall.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }, 350);
+                } else {
+                    document.getElementById("backend-warn").style.display = "block";
+                    showFormMsg("⚠️ 後台尚未開通「活動回顧」分頁，請先更新部署 Google Apps Script！（你的文字已先保留在草稿，不會消失）", "err");
+                }
+            })
+            .catch(() => {
+                isSubmitting = false;
+                btn.disabled = false;
+                btn.textContent = origText;
+                showFormMsg("⚠️ 傳送失敗，請檢查網路連線後再試一次（你的文字已自動保留在草稿）！", "err");
+            });
+    }
+
+    /* --- Fetch & Render Wall --- */
+    function fetchProfilesSilently() {
+        fetch(`${API_URL}?action=getProfiles&_t=${Date.now()}`)
+            .then(r => r.json())
+            .then(d => { if (Array.isArray(d)) cachedProfiles = d; })
+            .catch(() => {});
+    }
+
+    function fetchMemories(manual = false) {
+        const syncEl = document.getElementById("sync-status");
+        if (manual) syncEl.textContent = "同步中...";
+        fetch(`${API_URL}?action=getMemories&_t=${Date.now()}`)
+            .then(r => r.json())
+            .then(d => {
+                if (d && d.ok === true && d.loaded === "memories" && Array.isArray(d.items)) {
+                    document.getElementById("backend-warn").style.display = "none";
+                    allMemories = d.items;
+                    const now = new Date();
+                    const ts = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+                    syncEl.textContent = `已同步 ${ts}・每 15 秒自動更新`;
+                    renderAllStatsAndWall();
+                } else {
+                    document.getElementById("backend-warn").style.display = "block";
+                    syncEl.textContent = "等待後台開通「活動回顧」分頁";
+                    if (allMemories.length === 0) {
+                        document.getElementById("wall-grid").innerHTML = `<div class="empty-state">尚未開通後台「活動回顧」分頁。<br>請主辦先更新部署 Apps Script，就能即時看到大家的留言！</div>`;
+                    }
+                }
+            })
+            .catch(() => {
+                syncEl.textContent = "暫時無法連線，稍後自動重試";
+            });
+    }
+
+    function renderAllStatsAndWall() {
+        const total = allMemories.length;
+        const totalLikes = allMemories.reduce((sum, m) => sum + (Number(m.likes) || 0), 0);
+        const avgRating = total ? (allMemories.reduce((s, m) => s + (Number(m.rating) || 5), 0) / total).toFixed(1) : "-";
+
+        document.getElementById("kpi-total").textContent = total;
+        document.getElementById("kpi-likes").textContent = totalLikes;
+        document.getElementById("kpi-rating").textContent = total ? `${avgRating} ⭐` : "-";
+
+        renderRankChart();
+        renderFilterBar();
+        renderWallCards();
+    }
+
+    function renderRankChart() {
+        const panel = document.getElementById("rank-panel");
+        const listEl = document.getElementById("rank-list");
+        const counts = {};
+        allMemories.forEach(m => {
+            String(m.tags || "").split("、").map(s => s.trim()).filter(Boolean).forEach(t => {
+                counts[t] = (counts[t] || 0) + 1;
+            });
+        });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        if (!sorted.length) {
+            panel.style.display = "none";
+            return;
+        }
+        panel.style.display = "block";
+        const maxVal = sorted[0][1] || 1;
+        listEl.innerHTML = sorted.map(([tagId, cnt]) => {
+            const meta = HIGHLIGHT_TAGS.find(h => h.id === tagId);
+            const label = meta ? meta.label : tagId;
+            const pct = Math.round((cnt / maxVal) * 100);
+            return `<div class="rank-row">
+                <div class="rank-label">${escapeHtml(label)}</div>
+                <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct}%"></div></div>
+                <div class="rank-val">${cnt} 票</div>
+            </div>`;
+        }).join("");
+    }
+
+    function renderFilterBar() {
+        const bar = document.getElementById("filter-bar");
+        const opts = ["全部", "Y2K 晚宴派對", "草原運動會", "手作體驗", "泡腳＆營火夜聊", "爆笑瞬間", "感動時刻", "粉隊", "黃隊", "藍隊", "綠隊"];
+        bar.innerHTML = opts.map(f => {
+            const label = f === "全部" ? `全部 (${allMemories.length})` : f;
+            return `<button type="button" class="filter-pill ${activeFilter === f ? "active" : ""}" onclick="setFilter('${f}')">${escapeHtml(label)}</button>`;
+        }).join("");
+    }
+
+    function setFilter(f) {
+        activeFilter = f;
+        renderFilterBar();
+        renderWallCards();
+    }
+
+    function toggleSort() {
+        sortMode = sortMode === "newest" ? "likes" : "newest";
+        document.getElementById("sort-btn").textContent = sortMode === "newest" ? "🔥 最新分享" : "❤️ 最多愛心";
+        renderWallCards();
+    }
+
+    function getFilteredMemories() {
+        let items = allMemories.slice();
+        if (activeFilter !== "全部") {
+            items = items.filter(m => {
+                const tagsArr = String(m.tags || "").split("、").map(s => s.trim());
+                return tagsArr.includes(activeFilter) || m.team === activeFilter || m.zone === activeFilter;
+            });
+        }
+        if (sortMode === "likes") {
+            items.sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0));
+        }
+        return items;
+    }
+
+    function buildMemoryCardHtml(m, isSpotlight = false) {
+        const borderColor = TEAM_COLORS[m.team] || "var(--gold)";
+        const likedMap = getLikedMap();
+        const isLiked = !!likedMap[m.id];
+        const starsStr = "⭐".repeat(Math.max(1, Math.min(5, Number(m.rating) || 5)));
+        const tagsHtml = String(m.tags || "").split("、").map(s => s.trim()).filter(Boolean)
+            .map(id => {
+                const found = HIGHLIGHT_TAGS.find(h => h.id === id);
+                return `<span class="mem-tag">${escapeHtml(found ? found.label : id)}</span>`;
+            }).join("");
+        const moodHtml = m.mood ? `<span class="mem-mood">${escapeHtml(m.mood)}</span>` : "";
+        const shoutHtml = m.shoutout
+            ? `<div class="mem-shoutout">💌 <b>想感謝／點名：</b>${escapeHtml(m.shoutout)}</div>`
+            : "";
+        const zoneBadge = m.zone ? `<span class="mini-badge">${escapeHtml(m.zone)}</span>` : "";
+        const teamBadge = m.team ? `<span class="mini-badge" style="border-color:${borderColor};color:${borderColor};">${escapeHtml(m.team)}</span>` : "";
+        const extraClass = (!isSpotlight && m.id === highlightNewId) ? " highlight-new" : "";
+        const safeId = escapeHtml(m.id);
+
+        return `<article class="mem-card${extraClass}" style="border-top-color:${borderColor};">
+            <div class="mem-top">
+                <div class="mem-avatar" style="border-color:${borderColor};">${escapeHtml(m.avatar || "✨")}</div>
+                <div class="mem-meta">
+                    <div class="mem-name-row">
+                        <span class="mem-name">${escapeHtml(m.name || "神秘旅人")}</span>
+                        ${teamBadge}${zoneBadge}
+                    </div>
+                    <div class="mem-time">${escapeHtml(m.time || "")}</div>
+                </div>
+                <div class="mem-stars">${starsStr}</div>
+            </div>
+            ${(tagsHtml || moodHtml) ? `<div class="mem-tags">${moodHtml}${tagsHtml}</div>` : ""}
+            <div class="mem-story">${escapeHtml(m.story)}</div>
+            ${shoutHtml}
+            <div class="mem-foot">
+                <span style="font-size:11px;color:rgba(255,255,255,0.45);">C&amp;L 2026・星空記憶</span>
+                <button type="button" class="like-btn${isLiked ? " liked" : ""}" onclick="toggleLike('${safeId}')">
+                    ${isLiked ? "❤️" : "🤍"} 共鳴 <span>${Number(m.likes) || 0}</span>
+                </button>
+            </div>
+        </article>`;
+    }
+
+    function renderWallCards() {
+        const grid = document.getElementById("wall-grid");
+        const items = getFilteredMemories();
+        if (!items.length) {
+            grid.innerHTML = `<div class="empty-state">目前還沒有符合條件的回憶喔！<br>快到上面搶頭香寫下你的第一則星空回憶吧 ✨</div>`;
+            return;
+        }
+        grid.innerHTML = items.map(m => buildMemoryCardHtml(m, false)).join("");
+    }
+
+    function toggleLike(id) {
+        const item = allMemories.find(m => m.id === id);
+        if (!item) return;
+        const map = getLikedMap();
+        const currentlyLiked = !!map[id];
+        const delta = currentlyLiked ? -1 : 1;
+
+        if (currentlyLiked) delete map[id]; else map[id] = true;
+        setLikedMap(map);
+        item.likes = Math.max(0, (Number(item.likes) || 0) + delta);
+        renderAllStatsAndWall();
+        const spot = document.getElementById("random-slot");
+        if (document.getElementById("random-modal").classList.contains("open") && spot.dataset.id === id) {
+            spot.innerHTML = buildMemoryCardHtml(item, true);
+        }
+
+        fetch(`${API_URL}?action=likeMemory&id=${encodeURIComponent(id)}&delta=${delta}&_t=${Date.now()}`)
+            .then(r => r.json())
+            .then(d => {
+                if (d && d.ok === true && typeof d.likes === "number") {
+                    item.likes = d.likes;
+                    renderAllStatsAndWall();
+                }
+            }).catch(() => {});
+    }
+
+    /* --- Random Memory Spotlight --- */
+    function openRandomMemory() {
+        const pool = allMemories.length ? allMemories : [];
+        if (!pool.length) {
+            alert("目前還沒有回憶可以抽喔！快來寫下第一則吧 ✨");
+            return;
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const slot = document.getElementById("random-slot");
+        slot.dataset.id = pick.id;
+        slot.innerHTML = buildMemoryCardHtml(pick, true);
+        document.getElementById("random-modal").classList.add("open");
+    }
+    function closeRandomModal() {
+        document.getElementById("random-modal").classList.remove("open");
+    }
+
+    /* --- Celebration Confetti --- */
+    function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#F3C969", "#7AFFA6", "#4DCCFF", "#FF85CE", "#FF8A5B", "#FFFFFF"];
+        const pieces = Array.from({ length: 90 }, () => ({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 140,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 6,
+            vy: 2.5 + Math.random() * 4,
+            vx: -2 + Math.random() * 4,
+            rot: Math.random() * Math.PI,
+            vr: -0.15 + Math.random() * 0.3,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        let frames = 0;
+        function step() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vr;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            frames++;
+            if (frames < 130) requestAnimationFrame(step);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+    }
+
+    /* --- Init --- */
+    document.addEventListener("DOMContentLoaded", () => {
+        initHeroVideo();
+        initFormUI();
+        fetchProfilesSilently();
+        fetchMemories(true);
+        pollTimer = setInterval(() => fetchMemories(false), 15000);
+    });
+</script>
+</body>
+</html>
